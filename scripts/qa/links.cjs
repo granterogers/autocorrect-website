@@ -14,7 +14,8 @@ const BASE = (process.argv[2] || 'http://127.0.0.1:4321').replace(/\/$/, '');
     concurrency: 8,
     timeout: 15000,
     retry: true,
-    linksToSkip: ['^mailto:', '^data:'],
+    // example.com is the placeholder domain in canonical and social-image tags until the real domain is set.
+    linksToSkip: ['^mailto:', '^data:', 'example\.com'],
   });
   const internal = result.links.filter((l) => l.url.startsWith(BASE));
   const external = result.links.filter((l) => !l.url.startsWith(BASE));

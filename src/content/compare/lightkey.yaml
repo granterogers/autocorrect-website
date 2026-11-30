@@ -4,7 +4,7 @@ order: 3
 verified: false
 checkedOn: "TODO"
 sources:
-  - { label: "Lightkey pricing", url: "https://www.lightkey.io/pricing" }
+  - { label: "Lightkey Pro", url: "https://www.lightkey.io/download-lightkey-pro" }
 pricePerYear: 49.95
 priceNote: "Pro, $49.95 a year"
 teaser:
