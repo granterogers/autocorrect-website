@@ -2,7 +2,7 @@
 
 The spec is `BRIEF.md`. This file is the plan for building it. `{{PRODUCT}}` means the product name from `src/config/site.ts`.
 
-Status: **Phase 0 done, waiting for decisions** (see "Questions for Grant" at the end).
+Status: **Phase 1 done** (setup, config, layout, theme, home page). Next: Phase 2, pricing and Paddle checkout.
 
 ---
 
@@ -215,18 +215,27 @@ On phones the main button becomes "Email me the download link" (a `mailto:` or t
 
 ---
 
-## Questions for Grant
+## Decisions
 
-These affect claims, so I'm asking rather than guessing. Details are in the Phase 0 report.
+| Date | Decision |
+|---|---|
+| 30 Nov 2026 | Design direction **A, Quiet utility**. |
+| 30 Nov 2026 | System requirements come from the app's code (below), stated as "Windows 10 or 11", "fastest with NVIDIA", "CPU mode elsewhere". |
+| 30 Nov 2026 | Features not yet in the app (trial, Basic/Pro, 3 PCs, English-mode shortcut, signed installer, opt-in telemetry, Store, winget) are written as described in the brief, and listed under "Check before launch" in the README. |
+| 30 Nov 2026 | The site doesn't name where updates come from. It says the app gets regular updates without the user doing anything, and that no update reads or sends typing. |
+| 30 Nov 2026 | Real app screenshots (light and dark) from the app repo's `docs/images` are used until final ones arrive. |
+| 30 Nov 2026 | No INNERGY branding anywhere on this site. |
+| 30 Nov 2026 | Pinned: Astro 7.4.12, @astrojs/mdx 8.1.6, @astrojs/sitemap 3.7.6, TypeScript 6.0.3. |
 
-1. **Design direction:** A, B or C?
-2. **Requirements:** the app's README today says Windows 11 and an NVIDIA graphics card (CPU fallback with a smaller
-   model). The brief says Windows 10/11 and "a modern GPU". Which goes on the site?
-3. **Features not in the app yet:** the English-mode shortcut, the trial and Basic/Pro split, the 3-PC limit, a signed
-   installer, opt-in telemetry/crash reports, Store and winget. I plan to write the copy as the brief describes, with
-   each one listed in a "check before launch" section of the README. Is that right, i.e. the site goes live with the
-   release that has them?
-4. **What goes online:** besides the model, updates and licence check, the app downloads its correction-rules file (the
-   "brain") from GitHub every 15 minutes. Should the site name that ("updates, including correction-rule updates")?
-5. **Screenshots:** may I use the real light/dark screenshots in the app repo (`docs/images`) as interim images? They show
-   the current name.
+### What the app's code says about requirements (checked 30 Nov 2026)
+
+- **Windows 10:** the app is .NET 10 (`net10.0-windows`) and its manifest declares Windows 10/11 support. Nothing in
+  the code needs Windows 11; the Mica window backdrop just falls back to a plain one on Windows 10. It has only been
+  tested on Windows 11.
+- **Graphics card:** the app downloads only two llama.cpp builds, **CUDA 13** (NVIDIA) and **CPU**
+  (`scripts/manifest.json`). It tries CUDA first and falls back to the CPU build if that won't start
+  (`LlamaServerHost.cs`). So an AMD or Intel graphics card is not used: those PCs run in CPU mode. CUDA 13 needs a
+  Turing-or-newer NVIDIA card (GeForce GTX 16 / RTX 20 series and up) and a recent driver.
+- **Memory:** the model uses about 4.5 GB of graphics memory and about 4 GB of ordinary memory while loaded (app README).
+  The site says "6 GB of graphics memory or more" as a safe recommendation.
+- **Disk:** about 8 GB free; the first-run download is about 5.5 GB.

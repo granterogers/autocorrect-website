@@ -1,0 +1,19 @@
+# VERIFY BEFORE PUBLISHING: every figure below is seed data from the brief, not yet checked.
+name: Grammarly
+order: 1
+verified: false
+checkedOn: "TODO"
+sources:
+  - { label: "Grammarly plans", url: "https://www.grammarly.com/plans" }
+pricePerYear: 144
+priceNote: "Pro, $12 a month billed yearly ($30 billed monthly)"
+teaser:
+  allApps: { v: partly, note: "Many apps, through its desktop app" }
+  onDevice: { v: no, note: "Cloud" }
+  autoFix: { v: no, note: "You accept each suggestion" }
+  tabPrediction: { v: no }
+  keepsVoice: { v: info, note: "Offers rewrites and tone changes" }
+strengths:
+  - "Rewrites for tone and clarity"
+  - "Plagiarism check"
+  - "Apps for Mac, iPhone and Android"

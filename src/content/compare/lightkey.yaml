@@ -1,0 +1,18 @@
+# VERIFY BEFORE PUBLISHING: every figure below is seed data from the brief, not yet checked.
+name: Lightkey
+order: 3
+verified: false
+checkedOn: "TODO"
+sources:
+  - { label: "Lightkey pricing", url: "https://www.lightkey.io/pricing" }
+pricePerYear: 49.95
+priceNote: "Pro, $49.95 a year"
+teaser:
+  allApps: { v: partly, note: "Many Windows apps" }
+  onDevice: { v: yes, note: "Prediction on your PC, no AI grammar" }
+  autoFix: { v: partly, note: "Spelling only" }
+  tabPrediction: { v: yes, note: "Long predictions" }
+  keepsVoice: { v: yes }
+strengths:
+  - "Long, multi-word predictions"
+  - "More than 80 languages"

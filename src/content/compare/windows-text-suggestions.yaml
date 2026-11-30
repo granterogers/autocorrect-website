@@ -1,0 +1,18 @@
+# VERIFY BEFORE PUBLISHING: every figure below is seed data from the brief, not yet checked.
+name: Windows text suggestions
+order: 4
+verified: false
+checkedOn: "TODO"
+sources:
+  - { label: "Microsoft Support: text suggestions", url: "https://support.microsoft.com/windows" }
+pricePerYear: 0
+priceNote: "Free, built into Windows; off by default"
+teaser:
+  allApps: { v: yes }
+  onDevice: { v: no, note: "No AI clean-up" }
+  autoFix: { v: no, note: "Suggestions only" }
+  tabPrediction: { v: partly, note: "Single words, picked with the arrow keys" }
+  keepsVoice: { v: yes }
+strengths:
+  - "Free and already on your PC"
+  - "Works in many languages"

@@ -1,0 +1,19 @@
+# VERIFY BEFORE PUBLISHING: every figure below is seed data from the brief, not yet checked.
+name: LanguageTool
+order: 2
+verified: false
+checkedOn: "TODO"
+sources:
+  - { label: "LanguageTool Premium", url: "https://languagetool.org/premium" }
+pricePerYear: 59.88
+priceNote: "Premium, from about $4.99 a month on long plans (about $24.90 billed monthly)"
+teaser:
+  allApps: { v: partly, note: "Browser, Office and its desktop app" }
+  onDevice: { v: no, note: "Cloud" }
+  autoFix: { v: no, note: "You accept each suggestion" }
+  tabPrediction: { v: no }
+  keepsVoice: { v: info, note: "Offers rephrasing" }
+strengths:
+  - "Checks more than 30 languages"
+  - "Works in browsers and office apps on many systems"
+  - "Open-source core"

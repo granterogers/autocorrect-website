@@ -1,0 +1,13 @@
+# The "Tested in" grid. Only apps with status "tested" appear on the live site.
+# Status comes from the app's README, "Apps tested". Mark an app "tested" once it passes there.
+apps:
+  - { name: Microsoft Word, status: tested }
+  - { name: Notepad, status: tested }
+  - { name: Microsoft Edge, status: tested, note: "Plain and rich text boxes, and the common web editors" }
+  - { name: Outlook, status: todo, note: "Not yet verified: same editor as Word" }
+  - { name: Microsoft Teams, status: todo }
+  - { name: Slack, status: todo }
+  - { name: WhatsApp, status: todo }
+  - { name: Google Chrome, status: todo }
+  - { name: Gmail in the browser, status: todo }
+  - { name: ChatGPT and Claude in the browser, status: todo }

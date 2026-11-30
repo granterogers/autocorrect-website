@@ -1,0 +1,22 @@
+---
+import Base from '~/layouts/Base.astro';
+import TypoFix from '~/components/TypoFix.astro';
+import { useT, localisedPath } from '~/i18n';
+const t = useT('en');
+const links = [['/', 'home.label'], ['/features', 'link.features'], ['/pricing', 'link.pricing'], ['/docs', 'link.docs']] as const;
+---
+<Base locale="en" title={`${t('notFound.meta')} · {product}`} description={t('notFound.text')} noindex>
+  <section class="section">
+    <div class="container stack nf">
+      <p class="code" aria-hidden="true"><TypoFix text="[4o4|404]" /></p>
+      <h1>{t('notFound.title')}</h1>
+      <p>{t('notFound.text')}</p>
+      <ul>{links.map(([href, key]) => <li><a href={localisedPath(href)}>{t(key)}</a></li>)}</ul>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf { max-width: 40rem; }
+  .code { font-size: 1.5rem; color: var(--muted); }
+  ul { margin: 0; padding-left: 1.2em; display: grid; gap: 0.4rem; }
+</style>

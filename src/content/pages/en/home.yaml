@@ -1,0 +1,142 @@
+# Home page copy. Tokens like {product} and {annualPrice} come from src/config/site.ts.
+# Inline formatting allowed: **bold** and [link text](/path).
+
+meta:
+  title: "{product}: autocorrect for Windows 11 and 10, with private AI"
+  description: "Fixes typing slips in every Windows app, tidies each sentence when you pause and finishes words with Tab. The AI runs on your PC, so your typing never leaves it."
+
+hero:
+  # The headline in use. The alternatives are kept here for A/B tests.
+  headline: "Typo-free English in every Windows app. Privately."
+  headlineAlternatives:
+    - "Write English with confidence, everywhere you type."
+    - "Autocorrect for your whole PC, powered by AI that never leaves it."
+  subhead: "{product} fixes slips as you type, tidies each sentence when you pause, and finishes your words with Tab, in Outlook, Teams, Word, WhatsApp and your browser. The AI runs on your own PC. Your typing never leaves it."
+  demo:
+    incoming: "Can you send me the report before the call?"
+    # [typed|fixed] is a slip that corrects itself. {typed|suggested} is a word that Tab finishes.
+    typed: "[Thnaks|Thanks], I'll send it [ovre|over] before the {mee|ting}"
+    transcript: "Someone types a reply in a chat app. “Thnaks” changes to “Thanks” and “ovre” changes to “over” as each word ends. Then, after “mee”, a faint “ting” appears, and pressing Tab finishes the word “meeting”."
+
+numbers:
+  title: "Measured, not promised"
+  items:
+    - { value: "{cleanupMs} ms", label: "for a typical AI clean-up of a sentence" }
+    - { value: "{fixedPercent}", label: "of typing slips fixed in {heldOutMessages} test messages it had never seen" }
+    - { value: "1 in {falseChangeOneIn}", label: "correct words changed by mistake" }
+    - { value: "0 bytes", label: "of your typing sent anywhere" }
+  note: "The developer's own measurements, on English typing slips."
+
+apps:
+  title: "Works everywhere you type"
+  label: "Tested in"
+  intro: "{product} works in apps that share their text with Windows, and most apps do. There are no plug-ins to install."
+  note: "App names show where {product} was tested. {product} isn't connected to these companies."
+
+divider1: "[recieve|receive]"
+divider2: "[definately|definitely]"
+
+features:
+  title: "Three ways it helps"
+  intro: "Each one works on its own. Together they take care of the slips, so you can keep your mind on what you're saying."
+  items:
+    - id: instant
+      plan: basic
+      title: "Instant fixes"
+      body: "Obvious slips are fixed the moment you finish a word. “teh” becomes “the”, and “recieve” becomes “receive”. There's no waiting, and no AI is needed."
+      points:
+        - "Common spelling slips and swapped letters"
+        - "Spacing, capitals and “i” on its own"
+        - "Your own words are never changed once you add them"
+      demo: "I'll [chekc|check] it and get back to you [tommorow|tomorrow]."
+      media: { label: "Clip: instant fixes while typing an email", width: 800, height: 500 }
+    - id: cleanup
+      plan: pro
+      title: "Sentence clean-up when you pause"
+      body: "When you stop for a moment, a small AI on your PC reads the whole sentence. It fixes what a dictionary can't: missing capitals and apostrophes, words joined or split by mistake, and small grammar slips. A typical clean-up takes about {cleanupMs} ms."
+      points:
+        - "“Ill send it by friday .” becomes “I'll send it by Friday.”"
+        - "Only changes what is clearly a slip"
+        - "Choose how bold it is in Settings"
+      screenshot: clean-up
+      screenshotAlt: "The Clean-up page in {product} Settings, with options for how bold the AI is and when it runs"
+    - id: tab
+      plan: pro
+      title: "Tab to finish"
+      body: "A faint suggestion appears after your cursor. Press Tab to accept it, or keep typing to ignore it. It learns the words and phrases you use most, separately for each app."
+      points:
+        - "Works with a normal physical keyboard"
+        - "Learns phrases you repeat, like “Let me know if you have any questions”"
+        - "Learning stays on your PC"
+      screenshot: prediction
+      screenshotAlt: "The Prediction page in {product} Settings, with options to suggest the next word and learn repeated phrases"
+
+voice:
+  title: "Fixes mistakes, not your voice"
+  intro: "{product} corrects what you meant to type. It doesn't decide what you should say."
+  items:
+    - title: "No rewrites"
+      body: "It never swaps your words for synonyms and never rephrases your sentences. Your message still sounds like you."
+    - title: "Keeps your spelling"
+      body: "Colour stays colour. Color stays color. It never changes British spelling to American, or American to British."
+    - title: "One-key undo that learns"
+      body: "Don't want a change? Press **Ctrl+Alt+Z** and it's back. {product} remembers, and won't change that word again."
+
+privacy:
+  title: "Your typing stays on your PC"
+  intro: "The AI runs on your own computer, not in the cloud. What you type is corrected on your PC and goes straight into your app."
+  diagram:
+    keyboard: "You type"
+    pc: "AI on your PC"
+    app: "Your app"
+    cloud: "No cloud"
+    alt: "Diagram: your typing goes from the keyboard to the AI on your PC and then into your app. The cloud is crossed out: nothing is sent online."
+  qa:
+    - q: "What goes online?"
+      a: "Only the AI model download (once), updates and the licence check. {product} gets regular updates without you doing anything, and none of them read or send what you type."
+    - q: "Is my text stored?"
+      a: "No. It never keeps your messages. To suggest words, it counts the words and short phrases you use, and keeps those counts on your PC only. You can clear them at any time."
+    - q: "What about passwords?"
+      a: "Password fields are skipped automatically. So are terminals, password managers, windows running as administrator, and any app you choose to exclude."
+  link: "Read how local AI works"
+
+nonNative:
+  title: "English isn't your first language? {product} is built for you."
+  body: "Stop rereading every email before you send it. It quietly fixes spelling, capitals, apostrophes and typing slips in every app, so people read your ideas, not your typos. Keep your own keyboard. It only corrects English and leaves your language alone."
+  link: "{product} for non-native speakers"
+
+compare:
+  title: "How {product} compares"
+  intro: "A short summary. Each full comparison gives the other product's strengths too, with sources."
+  rows:
+    allApps: "Works in all Windows apps"
+    onDevice: "AI runs on your PC"
+    autoFix: "Fixes slips automatically"
+    tabPrediction: "Tab to finish words"
+    keepsVoice: "Keeps your wording"
+    price: "Price per year"
+  us:
+    allApps: { v: yes, note: "Apps that share text with Windows" }
+    onDevice: { v: yes }
+    autoFix: { v: yes }
+    tabPrediction: { v: yes, note: "Words and your phrases" }
+    keepsVoice: { v: yes, note: "No rewrites" }
+    price: "{annualPrice} for Pro. Basic is free."
+  competitors: [grammarly, languagetool, windows-text-suggestions]
+  link: "See the full comparisons"
+
+testimonials:
+  title: "What people say"
+
+pricing:
+  title: "Simple pricing"
+  text: "About {annualPerMonthRounded} a month, billed yearly. Basic is free forever."
+  sub: "Every download starts with {trialDays} days of Pro. No card and no sign-up."
+  link: "See pricing"
+
+faq:
+  title: "Questions people ask"
+
+finalCta:
+  title: "Try it free for {trialDays} days"
+  text: "Install it, keep typing the way you always do, and let {product} take care of the slips."

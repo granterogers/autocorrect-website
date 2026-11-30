@@ -1,0 +1,87 @@
+---
+import '~/styles/global.css';
+import fontUrl from '@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url';
+import logo from '~/assets/logo.png';
+import { getImage } from 'astro:assets';
+import Header from '~/components/Header.astro';
+import Footer from '~/components/Footer.astro';
+import FoundingBanner from '~/components/FoundingBanner.astro';
+import { site } from '~/config/site';
+import { useT, localeMeta, locales, localisedPath, stripLocale, type Locale } from '~/i18n';
+import { plain } from '~/lib/inline';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  /** Locales this page exists in; used for hreflang. Defaults to the current one. */
+  translations?: readonly Locale[];
+  jsonLd?: object[];
+  noindex?: boolean;
+}
+const { locale, title, description, translations = [locale], jsonLd = [], noindex = false } = Astro.props;
+const t = useT(locale);
+const pageTitle = plain(title);
+const pageDescription = plain(description);
+const path = stripLocale(Astro.url.pathname);
+const canonical = new URL(localisedPath(path, locale), Astro.site).href;
+const alternates = locales.filter((l) => translations.includes(l)).map((l) => ({ l, href: new URL(localisedPath(path, l), Astro.site).href }));
+const icon32 = await getImage({ src: logo, width: 32, height: 32, format: 'png' });
+const icon180 = await getImage({ src: logo, width: 180, height: 180, format: 'png' });
+const plausible = site.analytics.plausibleDomain;
+---
+<!doctype html>
+<html lang={localeMeta[locale].htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={localeMeta[a.l].htmlLang} href={a.href} />)}
+    {alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={alternates[0].href} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121418" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/png" sizes="32x32" href={icon32.src} />
+    <link rel="apple-touch-icon" href={icon180.src} />
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.product.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={localeMeta[locale].ogLocale} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <slot name="head" />
+
+    <script is:inline>
+      // Phones and tablets get "Email me the download link" instead of the download button. Runs before paint.
+      (function () {
+        var ua = navigator.userAgent || '';
+        var mobile = (navigator.userAgentData && navigator.userAgentData.mobile) || /Android|iPhone|iPad|iPod|Mobile/i.test(ua) ||
+          (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+        if (mobile) document.documentElement.classList.add('is-mobile');
+      })();
+    </script>
+    {plausible && <script is:inline defer data-domain={plausible} src={site.analytics.plausibleScript}></script>}
+    <script is:inline>
+      window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments); };
+    </script>
+    {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t('skip')}</a>
+    <FoundingBanner locale={locale} />
+    <Header locale={locale} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+    <script>
+      import '~/lib/site.ts';
+    </script>
+  </body>
+</html>

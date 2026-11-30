@@ -1,0 +1,70 @@
+---
+/** Small comparison table. Our column comes from the page copy, competitors from src/content/compare. */
+import Icon from './Icon.astro';
+import Todo from './Todo.astro';
+import { fill, usd } from '~/lib/fill';
+import { useT, type Locale } from '~/i18n';
+type Cell = { v: 'yes' | 'no' | 'partly' | 'info'; note?: string };
+interface Props {
+  locale: Locale;
+  label: string;
+  rows: Record<string, string>;
+  us: Record<string, Cell | string>;
+  competitors: { id: string; data: { name: string; verified: boolean; pricePerYear: number | null; priceNote: string; teaser: Record<string, Cell> } }[];
+}
+const { locale, label, rows, us, competitors } = Astro.props;
+const t = useT(locale);
+const keys = ['allApps', 'onDevice', 'autoFix', 'tabPrediction', 'keepsVoice'] as const;
+const icon = { yes: 'check', no: 'cross', partly: 'partly', info: 'info' } as const;
+const word = { yes: t('compare.yes'), no: t('compare.no'), partly: '', info: '' };
+const unverified = competitors.some((c) => !c.data.verified);
+---
+<div class="wrap" role="region" aria-label={label} tabindex="0">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col"><span class="visually-hidden">{t('compare.feature')}</span></th>
+        <th scope="col" class="us">{t('compare.us')}</th>
+        {competitors.map((c) => <th scope="col">{c.data.name}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {keys.map((k) => {
+        const mine = us[k] as Cell;
+        return (
+          <tr>
+            <th scope="row">{rows[k]}</th>
+            <td class="us"><span class={`cell cell--${mine.v}`}><Icon name={icon[mine.v]} /><span>{mine.note ? fill(mine.note) : word[mine.v]}</span></span></td>
+            {competitors.map((c) => {
+              const cell = c.data.teaser[k];
+              return <td><span class={`cell cell--${cell.v}`}><Icon name={icon[cell.v]} /><span>{cell.note ?? word[cell.v]}</span></span></td>;
+            })}
+          </tr>
+        );
+      })}
+      <tr>
+        <th scope="row">{rows.price}</th>
+        <td class="us">{fill(us.price as string)}</td>
+        {competitors.map((c) => <td>{c.data.pricePerYear === null ? '—' : c.data.pricePerYear === 0 ? t('compare.free') : t('compare.about', { price: usd(Math.round(c.data.pricePerYear)) })}</td>)}
+      </tr>
+    </tbody>
+  </table>
+</div>
+{unverified && <p class="verify"><Todo text="Competitor figures are seed data from the brief. Verify before publishing (src/content/compare)." /></p>}
+<style>
+  .wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
+  .wrap:focus-visible { outline-offset: 2px; }
+  table { border-collapse: collapse; width: 100%; min-width: 46rem; font-size: 0.98rem; }
+  th, td { text-align: left; vertical-align: top; padding: 0.85rem 1rem; border-bottom: 1px solid var(--line); }
+  tbody tr:last-child > * { border-bottom: 0; }
+  thead th { font-size: 0.95rem; color: var(--muted); font-weight: 700; }
+  thead th.us { color: var(--accent); }
+  tbody th { font-weight: 600; width: 22%; }
+  td.us { background: var(--accent-soft); font-weight: 600; }
+  .cell { display: inline-flex; gap: 0.45rem; align-items: flex-start; }
+  .cell :global(svg) { width: 1.15em; height: 1.15em; flex: none; margin-top: 0.2em; }
+  .cell--yes :global(svg) { color: var(--ok); }
+  .cell--no :global(svg) { color: var(--muted); }
+  .cell--partly :global(svg), .cell--info :global(svg) { color: var(--muted); }
+  .verify { margin-top: 0.75rem; }
+</style>

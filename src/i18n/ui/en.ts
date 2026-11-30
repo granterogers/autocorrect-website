@@ -1,0 +1,97 @@
+/**
+ * Interface words: navigation, buttons, labels and screen-reader text. Page copy lives in src/content.
+ * {product}, {annualPrice} and the other tokens are filled from src/config/site.ts (see lib/fill.ts).
+ */
+export const en = {
+  'skip': 'Skip to main content',
+  'nav.label': 'Main',
+  'nav.menu': 'Menu',
+  'nav.features': 'Features',
+  'nav.pricing': 'Pricing',
+  'nav.privacy': 'Privacy',
+  'nav.docs': 'Help',
+  'nav.account': 'Account',
+  'nav.download': 'Download',
+  'home.label': '{product} home',
+
+  'cta.download': 'Download free for Windows',
+  'cta.downloadNote': '{trialDays}-day Pro trial · no card',
+  'cta.demo': 'Watch the 30-second demo',
+  'cta.emailLink': 'Email me the download link',
+  'cta.emailLinkNote': '{product} is for Windows PCs. Send yourself the link and open it on your computer.',
+  'cta.emailSubject': '{product} download link',
+  'cta.emailBody': 'Download {product} for Windows: {url}',
+
+  'trust.windows': 'Windows 10 & 11',
+  'trust.offline': 'Works offline',
+  'trust.signed': 'Signed app',
+  'trust.store': 'Also on Microsoft Store',
+
+  'founding.label': 'Launch offer',
+  'founding.text': 'Founding Member: Pro for {foundingPrice} for your first year, then {annualPrice} a year.',
+  'founding.seats': '{seats} places left',
+  'founding.link': 'See the offer',
+
+  'demo.title': '30-second demo',
+  'demo.close': 'Close',
+  'demo.transcriptLabel': 'What happens in the demo',
+  'demo.windowTitle': 'Chat: Project team',
+  'demo.fixed': 'fixed',
+  'demo.tab': 'Tab',
+
+  'numbers.label': 'Measured results',
+  'numbers.how': 'How we measure',
+
+  'compare.us': '{product}',
+  'compare.feature': 'Feature',
+  'compare.yes': 'Yes',
+  'compare.no': 'No',
+  'compare.free': 'Free',
+  'compare.about': 'about {price}',
+  'compare.checked': 'Prices checked on {date}.',
+  'compare.verify': 'Verify before publishing',
+
+  'faq.title': 'Questions',
+
+  'footer.product': 'Product',
+  'footer.help': 'Help',
+  'footer.compare': 'Compare',
+  'footer.legal': 'Legal',
+  'footer.contact': 'Contact',
+  'footer.madeBy': 'Made by {maker}, an independent developer.',
+  'footer.rights': '© {year} {publisher}',
+
+  'link.features': 'Features',
+  'link.pricing': 'Pricing',
+  'link.download': 'Download',
+  'link.privacy': 'How local AI works',
+  'link.nonNative': 'For non-native speakers',
+  'link.howWeMeasure': 'How we measure',
+  'link.docs': 'Help centre',
+  'link.changelog': 'Changelog',
+  'link.about': 'About',
+  'link.press': 'Press',
+  'link.compareGrammarly': 'vs Grammarly',
+  'link.compareLanguagetool': 'vs LanguageTool',
+  'link.compareLightkey': 'vs Lightkey',
+  'link.compareWindows': 'vs Windows text suggestions',
+  'link.legalPrivacy': 'Privacy policy',
+  'link.legalEula': 'Licence agreement',
+  'link.legalTerms': 'Terms of sale',
+  'link.legalRefunds': 'Refunds',
+  'link.legalCookies': 'Cookies',
+  'link.legalThirdParty': 'Third-party notices',
+
+  'plan.basic': 'Basic',
+  'plan.pro': 'Pro',
+  'plan.basicNote': 'Free in Basic',
+  'plan.proNote': 'Pro',
+  'apps.more': 'Not yet tested',
+  'notFound.title': 'Page not found',
+  'notFound.text': 'This page has moved or never existed. Try one of these instead.',
+  'notFound.meta': 'Page not found',
+  'todo.label': 'TODO',
+  'media.placeholder': 'Media slot',
+} as const;
+
+export type UiKey = keyof typeof en;

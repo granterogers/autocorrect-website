@@ -1,0 +1,43 @@
+---
+/** Keyboard -> AI on your PC -> your app, with the cloud crossed out. Inline SVG, coloured by theme tokens. */
+interface Props { keyboard: string; pc: string; app: string; cloud: string; alt: string }
+const { keyboard, pc, app, cloud, alt } = Astro.props;
+---
+<figure class="diagram">
+  <svg viewBox="0 0 640 260" role="img" aria-label={alt}>
+    <!-- cloud, crossed out -->
+    <g class="cloud">
+      <path d="M282 78h76a22 22 0 0 0 3-43.8A32 32 0 0 0 300 32a24 24 0 0 0-18 46Z" />
+      <line x1="270" y1="20" x2="372" y2="92" class="cross" />
+      <text x="320" y="112" text-anchor="middle" class="label muted">{cloud}</text>
+    </g>
+    <!-- PC boundary -->
+    <rect x="12" y="132" width="616" height="116" rx="14" class="pc" />
+    <!-- boxes -->
+    <g>
+      <rect x="36" y="160" width="160" height="62" rx="10" class="box" />
+      <text x="116" y="197" text-anchor="middle" class="label">{keyboard}</text>
+      <rect x="240" y="160" width="160" height="62" rx="10" class="box box--accent" />
+      <text x="320" y="197" text-anchor="middle" class="label strong">{pc}</text>
+      <rect x="444" y="160" width="160" height="62" rx="10" class="box" />
+      <text x="524" y="197" text-anchor="middle" class="label">{app}</text>
+    </g>
+    <path d="M200 191h34m-8-7 8 7-8 7" class="arrow" />
+    <path d="M404 191h34m-8-7 8 7-8 7" class="arrow" />
+    <path d="M320 156v-36" class="blocked" />
+  </svg>
+</figure>
+<style>
+  .diagram { margin: 0; }
+  svg { width: 100%; height: auto; max-width: 40rem; }
+  .pc { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.5; }
+  .box { fill: var(--surface-2); stroke: var(--line-strong); stroke-width: 1.5; }
+  .box--accent { fill: var(--accent-soft); stroke: var(--accent); }
+  .label { fill: var(--fg); font: 600 17px var(--font); }
+  .label.strong { fill: var(--accent); font-weight: 700; }
+  .label.muted { fill: var(--muted); }
+  .arrow { fill: none; stroke: var(--fg); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .blocked { stroke: var(--muted); stroke-width: 2; stroke-dasharray: 3 6; stroke-linecap: round; }
+  .cloud path { fill: none; stroke: var(--muted); stroke-width: 2; }
+  .cross { stroke: var(--slip); stroke-width: 3; stroke-linecap: round; }
+</style>

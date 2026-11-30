@@ -1,0 +1,57 @@
+# FAQ. `tags` decide where each item appears. Tokens come from src/config/site.ts.
+# Inline formatting allowed: **bold** and [link text](/path).
+items:
+  - id: requirements
+    tags: [home, pricing, download]
+    q: "What do I need to run it?"
+    a: "Windows 10 or 11 (64-bit) and about {diskGB} GB of free disk space. It's fastest with an NVIDIA graphics card (GeForce GTX 16 or RTX 20 series, or newer, with {gpuMemoryGB} GB of graphics memory or more). On other PCs it uses CPU mode, which works but is slower. [See the full requirements](/download#requirements)."
+
+  - id: offline
+    tags: [home, pricing]
+    q: "Does it work offline?"
+    a: "Yes. After the one-off model download, all the correcting happens on your PC. It only needs the internet for updates and to check your licence. If you're offline for a while, Pro keeps working for {graceDays} days."
+
+  - id: data
+    tags: [home, pricing]
+    q: "What data leaves my PC?"
+    a: "None of your typing. The app only goes online to download the AI model, to get updates and to check your licence. Crash reports and usage statistics are off unless you turn them on. [See every connection it makes](/privacy)."
+
+  - id: basic-vs-pro
+    tags: [home, pricing]
+    q: "What's the difference between Basic and Pro?"
+    a: "Basic is free forever. It fixes common spelling slips as you type (teh → the), tidies spacing and capitals, and includes your personal dictionary and undo. Pro adds the AI sentence clean-up, Tab to finish words, learning your phrases, use on up to {maxPcs} PCs, and continuous improvements."
+
+  - id: pcs
+    tags: [home, pricing]
+    q: "How many PCs can I use?"
+    a: "One Pro licence works on up to {maxPcs} of your own PCs. You can move it to a new PC from the app. [How to move to a new PC](/docs/new-pc)."
+
+  - id: refunds
+    tags: [home, pricing]
+    q: "Can I get a refund, or cancel?"
+    a: "Yes. If you're not happy, ask for a full refund within {refundDays} days of your first purchase. You can cancel at any time from your account page. Pro keeps working until the end of the time you paid for, and then you go back to Basic."
+
+  - id: other-tools
+    tags: [home, pricing]
+    q: "Can I use it with Grammarly or Windows text suggestions?"
+    a: "Yes, you can keep using them. If an app corrects a word itself, {product} notices and stays out of the way. Two sets of suggestions at once can be busy, so you may prefer to turn Windows text suggestions off."
+
+  - id: warnings
+    tags: [home, pricing, download]
+    q: "Why does Windows or my antivirus warn me?"
+    a: "{product} reads what you type so it can correct it, and types the fix for you. Some antivirus tools are careful with any program that does this. New apps can also show a “Windows protected your PC” message until enough people have installed them. The app is signed, so you can check who made it. [What to do if you see a warning](/docs/antivirus-smartscreen)."
+
+  - id: languages
+    tags: [home, pricing]
+    q: "Which languages does it correct?"
+    a: "English only. It keeps your spelling, British or American. It works with any keyboard layout and leaves other languages alone. If you write in two languages, the English-mode shortcut turns correcting on and off."
+
+  - id: trial-end
+    tags: [home, pricing]
+    q: "What happens when the trial ends?"
+    a: "Nothing breaks. After {trialDays} days, {product} moves to Basic, which is free forever. Your dictionary and settings stay. You can buy Pro at any time to get the AI clean-up and Tab back."
+
+  - id: small-words
+    tags: [pricing, non-native]
+    q: "Does it add missing words like “the” or “a”?"
+    a: "Not reliably yet. {product} is very good at slips in the words you typed, but it rarely adds a small word you left out. We are working on it, and we say so here so you know what to expect."
