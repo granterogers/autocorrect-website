@@ -1,6 +1,6 @@
 # Quality report (Phase 4)
 
-Checked on 30 November 2026, on the build that will ship (`PUBLIC_SHOW_TODOS=false`). Re-run any check with the
+Checked on 30 November 2026, on the build that will ship (`PUBLIC_SHOW_TODOS=false`), and checked again after the demo video and feature clip were added (all results below still hold; the home page is now about 745 KB, with the largest paint at 0.9 s on mobile). Re-run any check with the
 commands at the end.
 
 ## Results
