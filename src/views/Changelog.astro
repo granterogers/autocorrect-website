@@ -1,0 +1,40 @@
+---
+import Page from '~/layouts/Page.astro';
+import { render } from 'astro:content';
+import { useT, localisedPath, type Locale } from '~/i18n';
+import { fill } from '~/lib/fill';
+import { releases, formatDate } from '~/lib/collections';
+import { pageCopy } from '~/lib/content';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useT(locale);
+const copy = await pageCopy('changelog', locale);
+const list = await Promise.all((await releases()).map(async (r) => ({ r, Content: (await render(r)).Content })));
+---
+<Page locale={locale} title={copy.meta.title} description={copy.meta.description} heading={copy.headline} lede={copy.lede}
+  crumbs={[{ label: t('changelog.title'), href: '/changelog' }]}>
+  <link slot="meta" rel="alternate" type="application/rss+xml" title={t('changelog.rss')} href={localisedPath('/changelog/rss.xml', locale)} />
+  <p slot="head"><a href={localisedPath('/changelog/rss.xml', locale)}>{t('changelog.rss')}</a></p>
+  <div class="container list">
+    {list.map(({ r, Content }) => (
+      <article id={`v${r.data.version}`} class="release">
+        <header>
+          <h2>{t('changelog.version', { version: r.data.version })}</h2>
+          <p class="date"><time datetime={r.data.date.toISOString()}>{formatDate(r.data.date)}</time></p>
+        </header>
+        <div class="prose">
+          <p class="summary">{fill(r.data.summary)}</p>
+          <Content />
+        </div>
+      </article>
+    ))}
+  </div>
+</Page>
+<style>
+  .list { display: grid; gap: 3rem; padding-block: 2.5rem 4rem; }
+  .release { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 1rem 2.5rem; padding-bottom: 3rem; border-bottom: 1px solid var(--line); }
+  .release h2 { font-size: var(--step-1); }
+  .date { color: var(--muted); font-size: var(--step--1); }
+  .summary { font-weight: 700; }
+  @media (max-width: 700px) { .release { grid-template-columns: minmax(0, 1fr); } }
+</style>

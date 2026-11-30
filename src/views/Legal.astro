@@ -1,0 +1,31 @@
+---
+import Page from '~/layouts/Page.astro';
+import { render, type CollectionEntry } from 'astro:content';
+import { useT, localisedPath, type Locale } from '~/i18n';
+import { fill } from '~/lib/fill';
+import { legalFor, slugOf } from '~/lib/collections';
+interface Props { locale: Locale; entry: CollectionEntry<'legal'> }
+const { locale, entry } = Astro.props;
+const t = useT(locale);
+const { Content } = await render(entry);
+const others = (await legalFor(locale)).filter((e) => e.id !== entry.id);
+const path = `/legal/${slugOf(entry.id)}`;
+---
+<Page locale={locale} title={`${entry.data.title} · {product}`} description={entry.data.description} heading={entry.data.title}
+  crumbs={[{ label: entry.data.title, href: path }]}>
+  {entry.data.updated && <p slot="head" class="updated">{t('legal.updated', { date: entry.data.updated })}</p>}
+  <div class="container wrap">
+    <article class="prose"><Content /></article>
+    <nav aria-label={t('footer.legal')} class="others">
+      <h2>{t('footer.legal')}</h2>
+      <ul>{others.map((o) => <li><a href={localisedPath(`/legal/${slugOf(o.id)}`, locale)}>{fill(o.data.title)}</a></li>)}</ul>
+    </nav>
+  </div>
+</Page>
+<style>
+  .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 14rem; gap: 3rem; padding-block: 2.5rem 4rem; }
+  .others h2 { font-size: 1rem; margin-bottom: 0.5rem; }
+  .others ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+  .updated { color: var(--muted); }
+  @media (max-width: 800px) { .wrap { grid-template-columns: minmax(0, 1fr); } }
+</style>

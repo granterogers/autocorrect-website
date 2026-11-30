@@ -1,0 +1,78 @@
+# /privacy: how local AI works, in plain English. Not the legal privacy policy (that is /legal/privacy).
+meta:
+  title: "How {product} keeps your typing private: a local AI grammar checker"
+  description: "{product} is a private, offline grammar checker for Windows. The AI runs on your PC, nothing you type is stored or sent, and you can check this yourself."
+headline: "How local AI works"
+lede: "{product} corrects your typing with an AI that runs on your own PC. Your typing never leaves it. This page explains how, in plain English, and how you can check it yourself."
+crumb: "How local AI works"
+
+sections:
+  - type: diagram
+    title: "Your typing stays on your PC"
+    intro: "When you type, {product} reads the text box you're typing in, corrects it on your PC and types the fix for you. Nothing goes to the cloud."
+    diagram:
+      keyboard: "You type"
+      pc: "AI on your PC"
+      app: "Your app"
+      cloud: "No cloud"
+      alt: "Diagram: your typing goes from the keyboard to the AI on your PC and then into your app. The cloud is crossed out: nothing is sent online."
+
+  - type: cards
+    title: "What that means"
+    tint: true
+    items:
+      - icon: chip
+        title: "The AI model runs on your PC"
+        body: "The AI is a small language model. It's downloaded once ({modelSize}) and then runs on your graphics card, or on your processor in CPU mode. It needs no internet to work."
+      - icon: lock
+        title: "Nothing you type is logged or stored"
+        body: "{product} doesn't keep a copy of your messages or a list of its corrections. It keeps only counts, such as how many fixes it made today."
+      - icon: keyboard
+        title: "Learning stays on your PC"
+        body: "To suggest words, it counts the words and short phrases you use. Never whole sentences, numbers, email addresses or anything typed in a password box. Phrases are stored encrypted for your Windows account, and you can forget them all."
+      - icon: info
+        title: "Sharing is off unless you turn it on"
+        body: "Crash reports and usage statistics are off by default. If you turn them on, they never include your typing."
+
+  - type: text
+    title: "Places it never reads"
+    body:
+      - "{product} skips some places automatically: password fields, terminals, code editors, password managers, remote desktop, games and windows running as administrator. You can add any other app to this list in **Settings › Apps**."
+    link: { label: "How to turn it off in an app", href: "/docs/excluding-an-app" }
+
+  - type: connections
+    id: connections
+    title: "Every connection the app makes"
+    intro: "This is the full list. None of them includes anything you type."
+    tint: true
+    head: ["What", "When", "What is sent", "Where to"]
+    optionalLabel: "Off unless you turn it on"
+
+  - type: text
+    title: "Updates"
+    body:
+      - "{product} gets regular updates without you doing anything. Some update the app itself; most just improve the corrections. Each download is checked before it's used. No update reads, stores or sends what you type."
+
+  - type: steps
+    title: "Check it yourself with a firewall"
+    intro: "You don't have to trust us. You can block {product} from the internet and watch it keep working."
+    tint: true
+    items:
+      - title: "Let it finish the first download"
+        text: "The AI model has to download once. After that, correcting needs no internet."
+      - title: "Block it in Windows Firewall"
+        text: "Open **Windows Defender Firewall with Advanced Security**, choose **Outbound Rules › New Rule**, pick **Program**, and select the {product} app in `%LOCALAPPDATA%\\Programs\\{appFolder}`. Choose **Block the connection**."
+      - title: "Keep typing"
+        text: "Corrections and Tab keep working. Only updates and the licence check stop. Pro keeps working offline for {graceDays} days."
+      - title: "Or watch the traffic"
+        text: "Tools like Resource Monitor (**Network** tab) or a firewall app show every connection a program makes. You will only see the ones listed above."
+
+  - type: qa
+    title: "Questions"
+    items:
+      - q: "Does it send my text to an AI company?"
+        a: "No. The AI runs on your PC. There is no cloud AI and no account to sign in to."
+      - q: "Is it safe for confidential work?"
+        a: "Your typing never leaves your PC, so it's a good fit for confidential email, contracts and chat. As always, follow your company's rules about the software you install."
+      - q: "What does the legal privacy policy say?"
+        a: "The [privacy policy](/legal/privacy) covers this website, purchases and your licence."

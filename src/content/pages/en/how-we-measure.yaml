@@ -1,0 +1,76 @@
+# /how-we-measure. Every number here has its source next to it (YAML comments). The headline numbers come from
+# `facts` in src/config/site.ts. Source: app repo docs/metrics/holdout-2026-10-30.md and README "Measured accuracy and speed".
+meta:
+  title: "How we measure {product}'s accuracy and speed"
+  description: "The test behind {product}'s numbers: {heldOutMessages} unseen messages with typing slips, what counts as a fix and as a wrong change, and the limits of the test."
+headline: "How we measure"
+lede: "The numbers on this site come from one test, run by the developer. Here is how it works, in simple terms, and what it doesn't show."
+crumb: "How we measure"
+
+sections:
+  - type: numbers
+    title: "The results"
+    intro: "Measured on {measuredOn}, on {heldOutMessages} test messages."
+    items:
+      - { value: "{fixedPercent}", label: "of typing slips fixed" }
+      - { value: "1 in {falseChangeOneIn}", label: "correct words changed by mistake" }
+      - { value: "{cleanupMs} ms", label: "for a typical AI clean-up of a sentence" }
+      - { value: "0 bytes", label: "of typing sent anywhere (by design, not a test result)" }
+
+  - type: callout
+    tone: info
+    title: "These numbers are about typing slips"
+    body:
+      - "The test uses messages with typing slips: letters swapped, missed or doubled, missing capitals and apostrophes, words joined or split by mistake. It does not test grammar for people learning English. Please don't read these numbers as a grammar score."
+
+  - type: steps
+    title: "How the test works"
+    tint: true
+    items:
+      - title: "Real-looking messages"
+        text: "We use {heldOutMessages} everyday UK English messages, the kind people send at work and at home. Each one has a correct version."
+      - title: "Slips added"
+        text: "Realistic typing slips are added to most messages. Some get a few, some get many, and some are badly mangled by hand. Some have no slips at all, to check it leaves good text alone."
+      - title: "Never seen before"
+        text: "None of these messages was used to tune {product}. Tuning uses a separate set. This is so the test shows how it does on text it has never seen."
+      - title: "The whole app is tested"
+        text: "The test runs everything together: instant fixes, the AI clean-up and the safety rules, the same as when you type."
+
+  - type: table
+    title: "What counts"
+    head: ["Measure", "What it means"]
+    rows:
+      - ["Slip fixed", "A word with a slip ends up exactly as intended. 468 of 504 slips were fixed."]
+      - ["Wrong change", "A word that was already correct was changed. 2 of 2,581 correct words were changed (0.08%), about 1 in 1,300."]
+      - ["Clean-up time", "How long the AI takes to tidy a sentence after you pause. The typical (middle) time was {cleanupMs} ms on an NVIDIA RTX PRO 2000 graphics card. Spelling fixes that don't need the AI are instant."]
+
+  - type: table
+    title: "Results by amount of slips"
+    intro: "Messages with many different slips at once are the hardest."
+    tint: true
+    head: ["Messages with…", "Messages", "Slips fixed", "Wrong changes"]
+    rows:
+      # Source: holdout-2026-10-30.md, "By noise level"
+      - ["No slips", "47", "nothing to fix", "0.00%"]
+      - ["A few slips", "56", "94.1%", "0.00%"]
+      - ["Some slips", "45", "92.8%", "0.17%"]
+      - ["Many slips", "30", "87.7%", "0.30%"]
+      - ["Badly mangled text", "22", "96.5%", "0.00%"]
+
+  - type: text
+    title: "What it misses"
+    body:
+      - "Most of the slips it misses are of three kinds:"
+    bullets:
+      - "A small word that was left out, like “the” or “a”. It rarely adds one back."
+      - "A slip that makes another real word, or a name. For example, “sun” typed as “dun”."
+      - "A space typed one letter too early, which splits one word and joins a letter to the next."
+    after: "It is built to prefer leaving a mistake over changing something you meant. That is why wrong changes are so rare."
+
+  - type: text
+    title: "Your results will differ"
+    tint: true
+    body:
+      - "Your speed depends on your PC. The timing above is on a mid-range NVIDIA graphics card. CPU mode is slower. Other apps that use the graphics card can slow it down too."
+      - "Your accuracy depends on how you type and what you write. Names, technical words and other languages are harder. Adding words to your dictionary helps."
+      - "We run this test again when the app changes, and update this page."

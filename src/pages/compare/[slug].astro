@@ -1,0 +1,8 @@
+---
+import Compare from '~/views/Compare.astro';
+import { getCollection } from 'astro:content';
+export async function getStaticPaths() {
+  return (await getCollection('compare')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+---
+<Compare locale="en" entry={Astro.props.entry} />

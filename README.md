@@ -104,9 +104,52 @@ Every push then builds and deploys; other branches get preview URLs.
 **GitHub Pages instead:** the output is plain static files. Set `SITE_URL=https://<user>.github.io` and
 `BASE_PATH=/<repo>` and publish `dist/`.
 
-## Adding a changelog entry, blog post or comparison
+## Adding pages and posts
 
-Arrives in Phase 3; instructions will be added here.
+All Markdown below can use the same tokens as the rest of the site (`{product}`, `{trialDays}`, `{undoShortcut}`…).
+Editor notes written as `<!-- CHECK: … -->`, `<!-- VERIFY: … -->` or `<!-- TODO: … -->` show as yellow TODO markers
+in previews and are removed from the live site.
+
+**Changelog entry.** Add `src/content/changelog/<version>.md`:
+
+```
+---
+version: "1.4.0"
+date: 2026-12-15
+summary: "One sentence about this release."
+---
+### New
+- …
+### Better
+- …
+### Fixed
+- …
+```
+
+Newest first is automatic, and `/changelog/rss.xml` updates itself. The app's release pipeline can write this file.
+
+**Blog post.** Add `src/content/blog/en/<slug>.md` with `title`, `description`, `pubDate`, `tags` and `draft`.
+Drafts (`draft: true`) show in `npm run dev` with a "Draft" label and never on the live site. Set `draft: false` to
+publish. Tags get their own pages, and `/blog/rss.xml` and Article structured data are added for you.
+
+**Help page.** Add `src/content/docs/en/<slug>.md` with `title`, `description`, `section` (Getting started, Using it,
+Your licence, Fixing problems) and `order`. It joins the sidebar and the search index automatically.
+
+**Comparison.** Add `src/content/compare/<slug>.yaml`, copying an existing one. It becomes `/compare/<slug>`. Set
+`verified: true` and `checkedOn` once every line has been checked against the sources.
+
+**Marketing pages** (`/features`, `/privacy`, `/for-non-native-speakers`, `/how-we-measure`, `/about`, `/press`) are
+YAML files in `src/content/pages/en/`. Each lists `sections` with a `type`; the types are listed at the top of
+`src/views/ContentPage.astro`.
+
+**Legal pages:** `src/content/legal/en/*.md`.
+
+## Search, social images and feeds
+
+- Help-centre search is Pagefind. `npm run build` builds the index into `dist/pagefind/`; search only works on the
+  built site (`npm run build`, then `npm run preview`), not in `npm run dev`.
+- Every page gets a 1200×630 social image, made at build time (`src/pages/og/[...slug].png.ts`).
+- Feeds: `/blog/rss.xml` and `/changelog/rss.xml`. Sitemap: `/sitemap-index.xml`.
 
 ## Check before launch
 
@@ -126,3 +169,10 @@ Claims the site makes that depend on the app release it launches with. Each one 
 - [ ] `/thanks` step 2 says "Settings › Licence" and "Activate": match the app's real licence screen.
 - [ ] `/download` SmartScreen steps: the publisher name shown by Windows matches `publisher.legalName`.
 - [ ] Licence key email: Paddle (or the licence system) really sends the key by email after purchase.
+- [ ] "No admin rights needed": the current install script may ask once to install the Microsoft Visual C++ runtime
+      (said on `/docs/installing`). Make the signed installer avoid this, or adjust the copy.
+- [ ] English-mode shortcut default (`shortcuts.englishMode` in `site.ts`, now Ctrl+Alt+E as a placeholder).
+- [ ] `/privacy` connection list: fill in every `host` in `src/content/network/en.yaml` and check each line.
+- [ ] `/about`: your story and an optional photo. `/press`: final logo files and the demo video.
+- [ ] Legal text for all six `/legal/*` pages.
+- [ ] Every `CHECK` / `VERIFY` note in the help pages and blog drafts (they show as TODO markers in a preview).

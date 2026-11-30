@@ -2,7 +2,7 @@
 
 The spec is `BRIEF.md`. This file is the plan for building it. `{{PRODUCT}}` means the product name from `src/config/site.ts`.
 
-Status: **Phase 2 done with placeholder Paddle IDs** (pricing, checkout, /download, /thanks). Next: Phase 3, the remaining pages.
+Status: **Phase 3 done** (all pages, help centre, blog drafts, comparisons, SEO, social images). Next: Phase 4, quality pass.
 
 ---
 
@@ -227,7 +227,10 @@ On phones the main button becomes "Email me the download link" (a `mailto:` or t
 | 30 Nov 2026 | No INNERGY branding anywhere on this site. |
 | 30 Nov 2026 | Phase 2 built with placeholder Paddle IDs; checkout wiring tested against a fake Paddle.js (`npm run test:checkout`). |
 | 30 Nov 2026 | Pricing: three cards; the Monthly/Yearly switch highlights the chosen Pro card, and on phones shows only that one beside Basic. |
-| 30 Nov 2026 | Pinned: Astro 7.4.12, @astrojs/mdx 8.1.6, @astrojs/sitemap 3.7.6, TypeScript 6.0.3. |
+| 30 Nov 2026 | Help pages, blog posts, changelog and legal pages are plain Markdown (`.md`, MDX also accepted) so tokens like `{product}` work inside them. |
+| 30 Nov 2026 | Marketing pages are YAML-driven (one template, `ContentPage.astro`), so translating a page means translating one file. |
+| 30 Nov 2026 | Editor notes (`CHECK`/`VERIFY` comments) show in previews and are stripped from the live build. |
+| 30 Nov 2026 | Pinned: Astro 7.4.12, @astrojs/mdx 8.1.6, @astrojs/sitemap 3.7.6, @astrojs/rss 4.0.19, @astrojs/markdown-remark 7.3.9, TypeScript 6.0.3; dev: satori 0.63.2, @resvg/resvg-js 2.6.2, pagefind 1.6.0. |
 
 ### What the app's code says about requirements (checked 30 Nov 2026)
 

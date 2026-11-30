@@ -18,8 +18,11 @@ interface Props {
   translations?: readonly Locale[];
   jsonLd?: object[];
   noindex?: boolean;
+  /** "article" for blog posts; adds article:published_time. */
+  ogType?: 'website' | 'article';
+  published?: Date;
 }
-const { locale, title, description, translations = [locale], jsonLd = [], noindex = false } = Astro.props;
+const { locale, title, description, translations = [locale], jsonLd = [], noindex = false, ogType = 'website', published } = Astro.props;
 const t = useT(locale);
 const pageTitle = plain(title);
 const pageDescription = plain(description);
@@ -29,6 +32,9 @@ const alternates = locales.filter((l) => translations.includes(l)).map((l) => ({
 const icon32 = await getImage({ src: logo, width: 32, height: 32, format: 'png' });
 const icon180 = await getImage({ src: logo, width: 180, height: 180, format: 'png' });
 const plausible = site.analytics.plausibleDomain;
+// Social image generated at build time by src/pages/og/[...slug].png.ts for every page.
+const ogSlug = path.replace(/^\/|\/$/g, '') || 'index';
+const ogImage = new URL(localisedPath(`/og/${ogSlug}.png`, 'en'), Astro.site).href;
 ---
 <!doctype html>
 <html lang={localeMeta[locale].htmlLang}>
@@ -48,7 +54,12 @@ const plausible = site.analytics.plausibleDomain;
     <link rel="apple-touch-icon" href={icon180.src} />
     <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:image" content={ogImage} />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
     <meta property="og:site_name" content={site.product.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />

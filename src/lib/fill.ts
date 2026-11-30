@@ -1,4 +1,4 @@
-import { site } from '~/config/site';
+import { site } from '../config/site';
 
 /** Formats a USD amount from config, e.g. 35.99 -> "$35.99", 24 -> "$24". */
 export function usd(amount: number) {
@@ -45,6 +45,13 @@ export const tokens: Record<string, string | number> = {
   gpuVendor: site.requirements.gpu.vendor,
   gpuMinimum: site.requirements.gpu.minimum,
   accountUrl: site.paddle.customerPortalUrl,
+  appFolder: site.product.folderName,
+  pressEmail: site.emails.press,
+  country: site.publisher.country,
+  measuredOn: new Date(site.facts.measuredOn).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }),
+  pauseShortcut: site.shortcuts.pause,
+  undoShortcut: site.shortcuts.undo,
+  englishShortcut: site.shortcuts.englishMode,
 };
 
 /** Replaces {token} with its value from `vars`, then from site tokens. Unknown tokens are left as they are. */

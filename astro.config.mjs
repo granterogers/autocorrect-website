@@ -2,6 +2,8 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+import { unified } from '@astrojs/markdown-remark';
+import remarkTokens from './src/lib/remark-tokens.ts';
 
 // SITE_URL and BASE_PATH make the same build work on Cloudflare Pages (defaults) and GitHub Pages
 // (e.g. SITE_URL=https://user.github.io BASE_PATH=/repo). The domain itself lives in src/config/site.ts.
@@ -22,5 +24,7 @@ export default defineConfig({
     mdx(),
     sitemap({ filter: (page) => !/\/(thanks|404)\/?$/.test(page) }),
   ],
+  // {product} and other tokens are filled inside Markdown and MDX by this plugin (MDX inherits the processor).
+  markdown: { processor: unified({ remarkPlugins: [remarkTokens] }) },
   devToolbar: { enabled: false },
 });

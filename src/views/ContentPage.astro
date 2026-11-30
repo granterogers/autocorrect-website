@@ -1,0 +1,250 @@
+---
+/**
+ * A marketing page built from a YAML file in src/content/pages/<locale>/. The file lists `sections`, each with a
+ * `type`; this view draws each type the same way everywhere. Translating a page means translating its YAML only.
+ *
+ * Types: text, cards, steps, qa, table, examples, callout, cta, numbers, connections, shortcuts, faq, diagram,
+ * facts (press fact sheet), downloads (press kit), links.
+ */
+import Page from '~/layouts/Page.astro';
+import Icon from '~/components/Icon.astro';
+import Screenshot from '~/components/Screenshot.astro';
+import MediaSlot from '~/components/MediaSlot.astro';
+import Todo from '~/components/Todo.astro';
+import Faq from '~/components/Faq.astro';
+import TypoFix from '~/components/TypoFix.astro';
+import PrivacyDiagram from '~/components/PrivacyDiagram.astro';
+import DownloadCta from '~/components/DownloadCta.astro';
+import DownloadNote from '~/components/DownloadNote.astro';
+import { localisedPath, useT, type Locale } from '~/i18n';
+import { fill } from '~/lib/fill';
+import { inline } from '~/lib/inline';
+import { pageCopy, faqItems, networkConnections } from '~/lib/content';
+import { faqPage } from '~/lib/jsonld';
+
+interface Props { locale: Locale; page: string; path: string }
+const { locale, page, path } = Astro.props;
+const c = await pageCopy(page, locale);
+const t = useT(locale);
+const md = (s: string) => inline(s, locale);
+const paras = (b: string | string[] | undefined) => (b === undefined ? [] : Array.isArray(b) ? b : [b]);
+const L = (p: string) => localisedPath(p, locale);
+
+// FAQ sections also add FAQPage structured data.
+const faqSections = await Promise.all((c.sections ?? []).filter((s: any) => s.type === 'faq').map((s: any) => faqItems(s.tag, locale)));
+const qaItems = (c.sections ?? []).filter((s: any) => s.type === 'qa').flatMap((s: any) => s.items);
+const faqData = [...faqSections.flat(), ...qaItems];
+const connections = (c.sections ?? []).some((s: any) => s.type === 'connections') ? await networkConnections(locale) : [];
+const faqByTag: Record<string, any[]> = {};
+for (const s of (c.sections ?? []).filter((s: any) => s.type === 'faq')) faqByTag[s.tag] = await faqItems(s.tag, locale);
+---
+<Page locale={locale} title={c.meta.title} description={c.meta.description} heading={c.headline} lede={c.lede}
+  crumbs={[{ label: c.crumb ?? c.headline, href: path }]} jsonLd={faqData.length ? [faqPage(faqData)] : []}>
+  {c.sections.map((s: any, n: number) => (
+    <section class:list={['section', 'block', `block--${s.type}`, s.tint && 'section--tint']} id={s.id} aria-labelledby={s.title ? `s${n}` : undefined}>
+      <div class="container">
+        {s.title && s.type !== 'callout' && (
+          <div class="section-head">
+            {s.eyebrow && <p class="eyebrow">{fill(s.eyebrow)}</p>}
+            <h2 id={`s${n}`}>{fill(s.title)}</h2>
+            {s.intro && <p set:html={md(s.intro)} />}
+          </div>
+        )}
+
+        {s.type === 'text' && (
+          <div class:list={['split', (s.screenshot || s.media || s.demo) && 'split--media', s.flip && 'split--flip']}>
+            <div class="stack copy">
+              {s.plan && <span class:list={['plan-tag', s.plan === 'pro' && 'plan-tag--pro']}>{s.plan === 'pro' ? t('plan.proNote') : t('plan.basicNote')}</span>}
+              {paras(s.body).map((p) => <p set:html={md(p)} />)}
+              {s.bullets && <ul class="ticks">{s.bullets.map((b: string) => <li><Icon name="check" /><span set:html={md(b)} /></li>)}</ul>}
+              {s.link && <p><a class="link-arrow" href={L(s.link.href)}>{fill(s.link.label)}</a></p>}
+            </div>
+            {(s.screenshot || s.media || s.demo) && (
+              <div class="media">
+                {s.screenshot && <Screenshot name={s.screenshot} alt={fill(s.screenshotAlt ?? '')} width={600} />}
+                {!s.screenshot && s.demo && <div class="demo-box"><TypoFix text={s.demo} /></div>}
+                {s.media && <MediaSlot label={fill(s.media.label)} width={s.media.width} height={s.media.height} />}
+              </div>
+            )}
+          </div>
+        )}
+
+        {s.type === 'cards' && (
+          <ul class="cards">{s.items.map((i: any) => (
+            <li class="card">{i.icon && <Icon name={i.icon} class="card-icon" />}<h3>{fill(i.title)}</h3><p set:html={md(i.body)} /></li>
+          ))}</ul>
+        )}
+
+        {s.type === 'steps' && (
+          <ol class="steps">{s.items.map((i: any) => <li><h3>{fill(i.title)}</h3><p set:html={md(i.text)} /></li>)}</ol>
+        )}
+
+        {s.type === 'qa' && (
+          <dl class="qa">{s.items.map((i: any) => <div><dt>{fill(i.q)}</dt><dd set:html={md(i.a)} /></div>)}</dl>
+        )}
+
+        {s.type === 'table' && (
+          <div class="table-wrap" role="region" aria-labelledby={`s${n}`} tabindex="0">
+            <table>
+              <thead><tr>{s.head.map((h: string) => <th scope="col">{fill(h)}</th>)}</tr></thead>
+              <tbody>{s.rows.map((r: string[]) => <tr>{r.map((cell, i) => i === 0 ? <th scope="row" set:html={md(String(cell))} /> : <td set:html={md(String(cell))} />)}</tr>)}</tbody>
+            </table>
+          </div>
+        )}
+
+        {s.type === 'examples' && (
+          <ul class="examples">{s.items.map((i: any) => (
+            <li>
+              <p class="ex-label">{fill(s.typedLabel ?? t('examples.typed'))}</p>
+              <p class="ex-before">{fill(i.before)}</p>
+              <p class="ex-label">{fill(s.fixedLabel ?? t('examples.fixed'))}</p>
+              <p class="ex-after">{fill(i.after)}</p>
+              {i.note && <p class="ex-note">{fill(i.note)}</p>}
+            </li>
+          ))}</ul>
+        )}
+
+        {s.type === 'callout' && (
+          <aside class:list={['callout', `callout--${s.tone ?? 'info'}`]} aria-labelledby={`s${n}`}>
+            <h2 id={`s${n}`}>{fill(s.title)}</h2>
+            {paras(s.body).map((p) => <p set:html={md(p)} />)}
+            {s.link && <p><a class="link-arrow" href={L(s.link.href)}>{fill(s.link.label)}</a></p>}
+          </aside>
+        )}
+
+        {s.type === 'cta' && (
+          <div class="cta">
+            <DownloadCta locale={locale} from={page} note={false} />
+            <DownloadNote locale={locale} />
+          </div>
+        )}
+
+        {s.type === 'numbers' && (
+          <ul class="numbers">{s.items.map((i: any) => <li><strong>{fill(i.value)}</strong><span>{fill(i.label)}</span></li>)}</ul>
+        )}
+
+        {s.type === 'connections' && (
+          <div class="table-wrap" role="region" aria-labelledby={`s${n}`} tabindex="0">
+            <table>
+              <thead><tr>{s.head.map((h: string) => <th scope="col">{fill(h)}</th>)}</tr></thead>
+              <tbody>{connections.map((x) => (
+                <tr>
+                  <th scope="row">{fill(x.purpose)}{x.optional && <span class="optional">{fill(s.optionalLabel)}</span>}</th>
+                  <td>{fill(x.when)}</td><td>{fill(x.sends)}</td>
+                  <td>{x.host === 'TODO' ? <Todo text="host" /> : <code>{x.host}</code>}</td>
+                </tr>
+              ))}</tbody>
+            </table>
+          </div>
+        )}
+
+        {s.type === 'shortcuts' && (
+          <div class="table-wrap" role="region" aria-labelledby={`s${n}`} tabindex="0">
+            <table>
+              <thead><tr>{s.head.map((h: string) => <th scope="col">{fill(h)}</th>)}</tr></thead>
+              <tbody>{s.rows.map((r: any) => <tr><th scope="row">{fill(r.what)}</th><td><kbd>{fill(r.keys)}</kbd></td><td set:html={md(r.note ?? '')} /></tr>)}</tbody>
+            </table>
+          </div>
+        )}
+
+        {s.type === 'faq' && <Faq items={faqByTag[s.tag] ?? []} locale={locale} />}
+
+        {s.type === 'diagram' && <PrivacyDiagram {...s.diagram} />}
+
+        {s.type === 'facts' && (
+          <dl class="facts">{s.items.map((i: any) => <div><dt>{fill(i.label)}</dt><dd set:html={md(i.value)} /></div>)}</dl>
+        )}
+
+        {s.type === 'downloads' && (
+          <ul class="downloads">{s.items.map((i: any) => (
+            <li>
+              {i.href ? <a href={L(i.href)} download>{fill(i.label)}</a> : <span>{fill(i.label)}</span>}
+              {i.note && <span class="dl-note">{fill(i.note)}</span>}
+              {i.todo && <Todo text={i.todo} />}
+            </li>
+          ))}</ul>
+        )}
+
+        {s.type === 'links' && (
+          <ul class="links">{s.items.map((i: any) => <li><a class="link-arrow" href={L(i.href)}>{fill(i.label)}</a>{i.note && <p>{fill(i.note)}</p>}</li>)}</ul>
+        )}
+
+        {s.todo && <p class="todo-row"><Todo text={s.todo} /></p>}
+        {s.after && <p class="after" set:html={md(s.after)} />}
+      </div>
+    </section>
+  ))}
+</Page>
+
+<style>
+  .block { padding-block: clamp(2.5rem, 2rem + 2.5vw, 4.5rem); }
+  .block + .block:not(.section--tint) { padding-top: clamp(1rem, 0.5rem + 2vw, 2.5rem); }
+  .section--tint + .block, .block + .section--tint { padding-top: clamp(2.5rem, 2rem + 2.5vw, 4.5rem); }
+  .copy { gap: 1rem; max-width: 42rem; }
+  .split { display: grid; gap: clamp(1.5rem, 1rem + 3vw, 4rem); }
+  .split--media { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+  .split--flip .media { order: -1; }
+  .media { display: grid; gap: 0.75rem; min-width: 0; }
+  .demo-box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); padding: 1.5rem; font-size: clamp(1.15rem, 1rem + 0.8vw, 1.45rem); }
+  @media (max-width: 860px) { .split--media { grid-template-columns: minmax(0, 1fr); } .split--flip .media { order: 0; } }
+
+  .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  .ticks li { display: flex; gap: 0.6rem; align-items: flex-start; }
+  .ticks :global(svg) { color: var(--ok); width: 1.2em; height: 1.2em; flex: none; margin-top: 0.2em; }
+
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.25rem; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.5rem; display: grid; gap: 0.6rem; align-content: start; }
+  .card :global(.card-icon) { color: var(--accent); width: 28px; height: 28px; }
+  .card p { color: var(--muted); }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.25rem; counter-reset: step; }
+  .steps li { counter-increment: step; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.5rem; display: grid; gap: 0.5rem; align-content: start; }
+  .steps li::before { content: counter(step); width: 2.25rem; height: 2.25rem; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+  .steps p { color: var(--muted); }
+
+  .qa { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem 2rem; }
+  .qa dt { font-weight: 700; margin-bottom: 0.35rem; }
+  .qa dd { margin: 0; color: var(--muted); }
+
+  .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+  table { width: 100%; border-collapse: collapse; min-width: 36rem; font-size: 1rem; }
+  th, td { text-align: left; vertical-align: top; padding: 0.85rem 1rem; border-bottom: 1px solid var(--line); }
+  tbody tr:last-child > * { border-bottom: 0; }
+  thead th { color: var(--muted); font-size: 0.95rem; }
+  tbody th { font-weight: 600; }
+  .optional { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); }
+
+  .examples { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.25rem; }
+  .examples li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.25rem 1.5rem; display: grid; gap: 0.3rem; align-content: start; }
+  .ex-label { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+  .ex-before { text-decoration: underline wavy var(--slip); text-decoration-thickness: 1px; text-underline-offset: 0.25em; margin-bottom: 0.6rem; }
+  .ex-after { font-weight: 600; }
+  .ex-note { margin-top: 0.5rem; font-size: var(--step--1); color: var(--muted); }
+
+  .callout { border-radius: var(--radius-lg); padding: 1.5rem 1.75rem; display: grid; gap: 0.7rem; max-width: 52rem; border: 1px solid var(--line); background: var(--surface); }
+  .callout h2 { font-size: var(--step-2); }
+  .callout--info { background: var(--accent-soft); border-color: var(--accent); }
+  .callout--limit { border-left: 4px solid var(--slip); }
+
+  .cta { display: grid; gap: 0.6rem; justify-items: start; }
+
+  .numbers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.5rem; }
+  .numbers li { display: grid; gap: 0.25rem; }
+  .numbers strong { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .numbers span { color: var(--muted); }
+
+  .facts { margin: 0; display: grid; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); max-width: 52rem; }
+  .facts > div { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 1rem; padding: 0.85rem 1.25rem; border-bottom: 1px solid var(--line); }
+  .facts > div:last-child { border-bottom: 0; }
+  .facts dt { font-weight: 700; }
+  .facts dd { margin: 0; }
+  @media (max-width: 600px) { .facts > div { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; } }
+
+  .downloads, .links { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+  .downloads li { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; align-items: baseline; }
+  .downloads a { font-weight: 700; }
+  .dl-note { color: var(--muted); font-size: var(--step--1); }
+  .links p { color: var(--muted); font-size: var(--step--1); }
+  .todo-row, .after { margin-top: 1rem; }
+  .after { color: var(--muted); }
+</style>

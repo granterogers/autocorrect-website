@@ -1,0 +1,36 @@
+# /about. TODO(Grant): replace the bracketed parts with your own story. Keep it short and personal.
+meta:
+  title: "About {product}: made by {maker}, an independent developer"
+  description: "{product} is made by {maker}, an independent developer in the UK. Why it exists, how it's built, and how to get in touch."
+headline: "Made by one person, on purpose"
+lede: "{product} is built and supported by {maker}, an independent developer in the UK. There is no big company and no investors behind it."
+crumb: "About"
+
+sections:
+  - type: text
+    title: "Why I built it"
+    body:
+      - "[TODO(Grant): two or three sentences about who you are and what you do. For example, your work and how much you type every day.]"
+      - "[TODO(Grant): the moment you decided to build it. For example, typos in work email, colleagues who write English as a second language, or not wanting to send work text to a cloud service.]"
+      - "I wanted something that fixes the slips everywhere I type, keeps my words as they are, and never sends my text anywhere. So I built it."
+    todo: "Add a photo (optional): square, at least 600×600."
+
+  - type: cards
+    title: "What I care about"
+    tint: true
+    items:
+      - icon: lock
+        title: "Your text is yours"
+        body: "The AI runs on your PC. I never see what you type, and I built it so that I can't."
+      - icon: check
+        title: "Honest numbers"
+        body: "Every number on this site comes from a test you can read about. [How we measure](/how-we-measure)."
+      - icon: quote
+        title: "Your voice"
+        body: "It fixes mistakes. It doesn't rewrite you."
+
+  - type: text
+    title: "Get in touch"
+    body:
+      - "I read every email myself. Questions, bugs and ideas are all welcome: {supportEmail}."
+      - "Press and partnerships: [the press page](/press)."

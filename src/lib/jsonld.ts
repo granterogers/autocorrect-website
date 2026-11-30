@@ -34,3 +34,29 @@ export function faqPage(items: { q: string; a: string }[]) {
     })),
   };
 }
+
+/** BreadcrumbList for a trail of { label, url } (absolute URLs), starting after Home. */
+export function breadcrumbList(home: string, items: { label: string; url: string }[]) {
+  const all = [{ label: 'Home', url: home }, ...items];
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: all.map((i, n) => ({ '@type': 'ListItem', position: n + 1, name: plain(i.label), item: i.url })),
+  };
+}
+
+/** Article (blog posts). */
+export function article(a: { title: string; description: string; url: string; image: string; published: Date; updated?: Date }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: plain(a.title),
+    description: plain(a.description),
+    mainEntityOfPage: a.url,
+    image: a.image,
+    datePublished: a.published.toISOString(),
+    dateModified: (a.updated ?? a.published).toISOString(),
+    author: { '@type': 'Person', name: site.publisher.maker },
+    publisher: { '@type': 'Person', name: site.publisher.legalName },
+  };
+}

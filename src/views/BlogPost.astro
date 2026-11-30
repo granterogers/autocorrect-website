@@ -1,0 +1,36 @@
+---
+import Page from '~/layouts/Page.astro';
+import { render, type CollectionEntry } from 'astro:content';
+import { useT, localisedPath, type Locale } from '~/i18n';
+import { fill } from '~/lib/fill';
+import { slugOf, formatDate } from '~/lib/collections';
+import { article } from '~/lib/jsonld';
+interface Props { locale: Locale; entry: CollectionEntry<'blog'> }
+const { locale, entry } = Astro.props;
+const t = useT(locale);
+const L = (p: string) => localisedPath(p, locale);
+const { Content } = await render(entry);
+const d = entry.data;
+const path = `/blog/${slugOf(entry.id)}`;
+const url = new URL(L(path), Astro.site).href;
+const image = new URL(localisedPath(`/og${path}.png`, 'en'), Astro.site).href;
+---
+<Page locale={locale} title={`${d.title} · {product}`} description={d.description} heading={d.title}
+  crumbs={[{ label: t('blog.title'), href: '/blog' }, { label: d.title, href: path }]}
+  jsonLd={[article({ title: fill(d.title), description: fill(d.description), url, image, published: d.pubDate, updated: d.updatedDate })]}
+  ogType="article" published={d.pubDate} noindex={d.draft}>
+  <p slot="head" class="meta">
+    {d.draft && <span class="draft">{t('blog.draft')}</span>}
+    <span>{t('blog.published')} <time datetime={d.pubDate.toISOString()}>{formatDate(d.pubDate)}</time></span>
+    {d.updatedDate && <span>{t('blog.updated')} <time datetime={d.updatedDate.toISOString()}>{formatDate(d.updatedDate)}</time></span>}
+    {d.tags.map((x) => <a href={L(`/blog/tags/${x}`)}>#{x}</a>)}
+  </p>
+  <div class="container">
+    <article class="prose body"><Content /></article>
+  </div>
+</Page>
+<style>
+  .meta { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; color: var(--muted); font-size: var(--step--1); }
+  .draft { font-weight: 700; background: var(--todo-bg); color: var(--todo-fg); padding: 0.1rem 0.5rem; border-radius: 4px; }
+  .body { padding-block: 2.5rem 4rem; }
+</style>

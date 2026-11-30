@@ -1,0 +1,43 @@
+---
+/** Inner pages: breadcrumbs, title, optional lede, then the page. Adds BreadcrumbList structured data. */
+import Base from './Base.astro';
+import Breadcrumbs from '~/components/Breadcrumbs.astro';
+import { localisedPath, type Locale } from '~/i18n';
+import { breadcrumbList } from '~/lib/jsonld';
+import { fill } from '~/lib/fill';
+
+interface Props {
+  locale: Locale;
+  title: string;          // <title>
+  description: string;
+  heading: string;        // <h1>
+  lede?: string;
+  crumbs: { label: string; href: string }[];
+  jsonLd?: object[];
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+  published?: Date;
+  wide?: boolean;
+}
+const { locale, title, description, heading, lede, crumbs, jsonLd = [], noindex, ogType, published, wide = false } = Astro.props;
+const abs = (p: string) => new URL(localisedPath(p, locale), Astro.site).href;
+const trail = breadcrumbList(abs('/'), crumbs.map((c) => ({ label: fill(c.label), url: abs(c.href) })));
+---
+<Base locale={locale} title={title} description={description} jsonLd={[trail, ...jsonLd]} noindex={noindex} ogType={ogType} published={published}>
+  <Fragment slot="head"><slot name="meta" /></Fragment>
+  <div class="page-head">
+    <div class:list={['container stack head-inner', wide && 'wide']}>
+      <Breadcrumbs locale={locale} items={crumbs.map((c) => ({ label: fill(c.label), href: c.href }))} />
+      <h1>{fill(heading)}</h1>
+      {lede && <p class="lede">{fill(lede)}</p>}
+      <slot name="head" />
+    </div>
+  </div>
+  <slot />
+</Base>
+<style>
+  .page-head { padding-block: clamp(2rem, 1.5rem + 2.5vw, 3.5rem) clamp(1.5rem, 1rem + 2vw, 2.5rem); border-bottom: 1px solid var(--line); }
+  .head-inner { gap: 0.9rem; }
+  .head-inner h1 { font-size: clamp(2rem, 1.5rem + 2.2vw, 3rem); max-width: 26ch; }
+  .lede { font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.3rem); color: var(--muted); max-width: 44rem; }
+</style>

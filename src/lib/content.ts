@@ -26,3 +26,8 @@ export async function testedApps(showTodos: boolean) {
   const entry = await getEntry('apps', 'tested');
   return (entry?.data.apps ?? []).filter((a) => a.status === 'tested' || showTodos);
 }
+
+export async function networkConnections(locale: Locale) {
+  const entry = (await getEntry('network', locale)) ?? (await getEntry('network', 'en'));
+  return entry?.data.connections ?? [];
+}

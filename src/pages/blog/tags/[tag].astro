@@ -1,0 +1,9 @@
+---
+import BlogList from '~/views/BlogList.astro';
+import { postsFor } from '~/lib/collections';
+export async function getStaticPaths() {
+  const tags = new Set((await postsFor('en')).flatMap((p) => p.data.tags));
+  return [...tags].map((tag) => ({ params: { tag } }));
+}
+---
+<BlogList locale="en" tag={Astro.params.tag} />

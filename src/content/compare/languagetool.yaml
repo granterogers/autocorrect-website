@@ -17,3 +17,30 @@ strengths:
   - "Checks more than 30 languages"
   - "Works in browsers and office apps on many systems"
   - "Open-source core"
+
+# ---- full comparison page (/compare/languagetool). VERIFY BEFORE PUBLISHING. ----
+title: "{product} vs LanguageTool for Windows"
+description: "{product} and LanguageTool compared fairly: where your text is checked, automatic fixes vs suggestions, languages, apps and price per year."
+summary: "LanguageTool checks grammar and style in more than 30 languages, mostly in the cloud, and shows suggestions you accept. {product} corrects English only, fixes typing slips automatically and runs its AI on your PC. If you write in many languages, LanguageTool covers more. If you write English and want privacy and automatic fixes, {product} fits better."
+table:
+  - { label: "Where your text is checked", us: { v: yes, note: "On your PC" }, them: { v: info, note: "Cloud (a self-hosted server is possible)" } }
+  - { label: "Fixes slips without you clicking", us: { v: yes }, them: { v: no, note: "You accept each suggestion" } }
+  - { label: "Languages", us: { v: info, note: "English only" }, them: { v: yes, note: "More than 30" } }
+  - { label: "Tab to finish words", us: { v: yes }, them: { v: no } }
+  - { label: "Works in Windows apps", us: { v: yes, note: "Apps that share text with Windows" }, them: { v: partly, note: "Browser, Office and its desktop app" } }
+  - { label: "Rephrasing suggestions", us: { v: no, note: "On purpose: keeps your words" }, them: { v: yes } }
+  - { label: "Mac and browsers on any system", us: { v: no, note: "Windows only" }, them: { v: yes } }
+  - { label: "Free plan", us: { v: yes, note: "Basic, forever" }, them: { v: yes } }
+betterUs:
+  - "You write in English and want slips fixed automatically as you type."
+  - "You don't want your text sent to a server."
+  - "You want Tab word completion in every Windows app."
+  - "You want your own words kept, with no rephrasing."
+betterThem:
+  - "You write in several languages and want each one checked."
+  - "You want style and rephrasing suggestions."
+  - "You work on a Mac or in browsers on several systems."
+  - "You want to run your own checking server for your team."
+faq:
+  - q: "Can I use both?"
+    a: "Yes. You could use LanguageTool for other languages and {product} for English, with the English-mode shortcut to switch {product} off while you write another language."

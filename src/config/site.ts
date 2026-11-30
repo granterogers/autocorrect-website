@@ -5,7 +5,11 @@
  */
 import release from './release.json';
 
-const env = import.meta.env;
+// Reads Vite's env (PUBLIC_* from .env) and the process environment, so it also works when the Markdown plugin
+// loads this file from astro.config. A variable set in the shell or on Cloudflare wins.
+const viteEnv: Record<string, string | undefined> = (import.meta as { env?: Record<string, string> }).env ?? {};
+const procEnv: Record<string, string | undefined> = typeof process !== 'undefined' ? process.env : {};
+const env = new Proxy({} as Record<string, string | undefined>, { get: (_t, k: string) => procEnv[k] ?? viteEnv[k] });
 
 export type PaddleEnv = 'sandbox' | 'live';
 const paddleEnv: PaddleEnv = env.PUBLIC_PADDLE_ENV === 'live' ? 'live' : 'sandbox';
@@ -16,6 +20,14 @@ export const site = {
     name: 'Global Autocorrect', // TODO(Grant): final name. This one line renames the whole site.
     tagline: 'Typo-free English in every Windows app. Privately.',
     domain: 'example.com', // TODO(Grant): final domain
+    folderName: 'GlobalAutocorrect', // the app's folder under %LOCALAPPDATA%\Programs and %APPDATA%
+  },
+
+  // ---- Default shortcuts (all can be changed in the app's Settings › Shortcuts) -----------------------------------
+  shortcuts: {
+    pause: 'Ctrl+Alt+P',
+    undo: 'Ctrl+Alt+Z',
+    englishMode: 'Ctrl+Alt+E', // TODO(Grant): the English-mode shortcut isn't in the app yet; set its real default
   },
   emails: {
     support: 'support@example.com', // TODO(Grant)

@@ -1,0 +1,95 @@
+---
+/** A help-centre page (or the index when `entry` is missing): sidebar of topics, search, the page, previous/next. */
+import Page from '~/layouts/Page.astro';
+import DocsSearch from '~/components/DocsSearch.astro';
+import { render, type CollectionEntry } from 'astro:content';
+import { useT, localisedPath, type Locale } from '~/i18n';
+import { fill } from '~/lib/fill';
+import { docsBySection, docsFor, slugOf } from '~/lib/collections';
+import { pageCopy } from '~/lib/content';
+
+interface Props { locale: Locale; entry?: CollectionEntry<'docs'> }
+const { locale, entry } = Astro.props;
+const t = useT(locale);
+const L = (p: string) => localisedPath(p, locale);
+const groups = await docsBySection(locale);
+const flat = await docsFor(locale);
+const copy = await pageCopy('docs', locale);
+const i = entry ? flat.findIndex((d) => d.id === entry.id) : -1;
+const prev = i > 0 ? flat[i - 1] : undefined;
+const next = i >= 0 && i < flat.length - 1 ? flat[i + 1] : undefined;
+const { Content } = entry ? await render(entry) : { Content: null };
+const current = entry ? `/docs/${slugOf(entry.id)}` : '/docs';
+const crumbs = entry ? [{ label: t('docs.title'), href: '/docs' }, { label: entry.data.title, href: current }] : [{ label: t('docs.title'), href: '/docs' }];
+---
+<Page locale={locale}
+  title={entry ? `${entry.data.title} · {product} help` : copy.meta.title}
+  description={entry ? entry.data.description : copy.meta.description}
+  heading={entry ? entry.data.title : copy.headline}
+  lede={entry ? undefined : copy.lede}
+  crumbs={crumbs}>
+  <div class="container docs">
+    <aside class="side">
+      <DocsSearch locale={locale} />
+      <nav aria-label={t('docs.nav')}>
+        {groups.map((g) => (
+          <div class="group">
+            <h2>{g.section}</h2>
+            <ul>{g.items.map((d) => {
+              const href = `/docs/${slugOf(d.id)}`;
+              return <li><a href={L(href)} aria-current={href === current ? 'page' : undefined}>{fill(d.data.title)}</a></li>;
+            })}</ul>
+          </div>
+        ))}
+      </nav>
+    </aside>
+    <div class="main">
+      {entry && Content ? (
+        <article class="prose" data-pagefind-body>
+          <Content />
+        </article>
+      ) : (
+        <div class="cards">
+          {groups.map((g) => (
+            <section class="card" aria-labelledby={`g-${g.section}`}>
+              <h2 id={`g-${g.section}`}>{g.section}</h2>
+              <ul>{g.items.map((d) => <li><a href={L(`/docs/${slugOf(d.id)}`)}>{fill(d.data.title)}</a><p>{fill(d.data.description)}</p></li>)}</ul>
+            </section>
+          ))}
+        </div>
+      )}
+      {entry && (
+        <nav class="pager" aria-label={t('docs.nav')}>
+          {prev ? <a class="prev" href={L(`/docs/${slugOf(prev.id)}`)}><span>{t('docs.prev')}</span>{fill(prev.data.title)}</a> : <span />}
+          {next && <a class="next" href={L(`/docs/${slugOf(next.id)}`)}><span>{t('docs.next')}</span>{fill(next.data.title)}</a>}
+        </nav>
+      )}
+      {!entry && <p class="stuck">{t('docs.stuck')}</p>}
+    </div>
+  </div>
+</Page>
+<style>
+  .docs { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: clamp(1.5rem, 1rem + 3vw, 4rem); padding-block: 2.5rem 4rem; align-items: start; }
+  .side { position: sticky; top: 5rem; display: grid; gap: 1.5rem; max-height: calc(100vh - 6rem); overflow-y: auto; padding-right: 0.25rem; }
+  .group h2 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 0.4rem; }
+  .group ul { list-style: none; margin: 0 0 0.5rem; padding: 0; display: grid; }
+  .group a { display: block; padding: 0.35rem 0.6rem; border-radius: 6px; color: var(--fg); text-decoration: none; font-size: 1rem; }
+  .group a:hover { background: var(--surface-2); }
+  .group a[aria-current='page'] { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+  .main { min-width: 0; display: grid; gap: 2.5rem; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.25rem; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.5rem; }
+  .card h2 { font-size: var(--step-1); margin-bottom: 0.75rem; }
+  .card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
+  .card a { font-weight: 700; }
+  .card p { color: var(--muted); font-size: 1rem; }
+  .pager { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--line); padding-top: 1.5rem; max-width: 68ch; }
+  .pager a { display: grid; gap: 0.15rem; text-decoration: none; font-weight: 700; }
+  .pager span { font-size: var(--step--1); color: var(--muted); font-weight: 400; }
+  .next { text-align: right; margin-left: auto; }
+  .stuck { color: var(--muted); }
+  @media (max-width: 900px) {
+    .docs { grid-template-columns: minmax(0, 1fr); }
+    .side { position: static; max-height: none; overflow: visible; order: 2; border-top: 1px solid var(--line); padding-top: 2rem; }
+  }
+</style>
