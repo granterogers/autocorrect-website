@@ -1,0 +1,77 @@
+# Pricing page copy. Prices are never typed here: they come from src/config/site.ts (and Paddle, in local currency).
+meta:
+  title: "Pricing: {product} Basic is free, Pro is about {annualPerMonthRounded} a month"
+  description: "Basic is free forever. Pro adds AI sentence clean-up, Tab to finish words and use on {maxPcs} PCs. Try Pro free for {trialDays} days, with no card. {refundDays}-day money-back guarantee."
+
+headline: "Simple, fair pricing"
+sub: "Every download starts with {trialDays} days of Pro, free. No card and no sign-up. After that, keep Basic free forever, or choose Pro."
+
+toggle:
+  monthly: "Monthly"
+  annual: "Yearly"
+  save: "Save {saving}"
+
+plans:
+  basic:
+    name: "Basic"
+    blurb: "The everyday spelling fixes, free for as long as you like."
+    features:
+      - "Instant spelling fixes (teh → the)"
+      - "Spacing and capitals tidied"
+      - "Your personal dictionary"
+      - "One-key undo that learns"
+    button: "Download free"
+  monthly:
+    name: "Pro Monthly"
+    blurb: "All of Pro. Cancel at any time."
+    button: "Buy Pro Monthly"
+  annual:
+    name: "Pro Annual"
+    badge: "Best value"
+    blurb: "All of Pro for a year, for less."
+    perMonth: "About {perMonth} a month"
+    button: "Buy Pro Annual"
+  proFeatures:
+    - "Everything in Basic"
+    - "AI sentence clean-up when you pause"
+    - "Tab to finish words"
+    - "Learns the phrases you use"
+    - "Use on up to {maxPcs} PCs"
+    - "Continuous improvements"
+
+founding:
+  title: "Founding Member"
+  text: "Help us launch, and get Pro for {foundingPrice} for your first year. After that, it's the normal {annualPrice} a year. There are only a limited number of places."
+  button: "Become a Founding Member"
+  seats: "{seats} places left"
+
+local: "Prices are shown in your local currency where we can. Local taxes are added at checkout where they apply."
+reseller: "Our order process is run by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders, and handles payment, tax and receipts."
+
+table:
+  title: "Basic and Pro compared"
+  rows:
+    - { label: "Instant spelling fixes", basic: true, pro: true }
+    - { label: "Spacing and capitals tidied", basic: true, pro: true }
+    - { label: "Personal dictionary", basic: true, pro: true }
+    - { label: "One-key undo that learns", basic: true, pro: true }
+    - { label: "Runs on your PC: your typing never leaves it", basic: true, pro: true }
+    - { label: "AI sentence clean-up when you pause", basic: false, pro: true }
+    - { label: "Tab to finish words", basic: false, pro: true }
+    - { label: "Learns the phrases you use", basic: false, pro: true }
+    - { label: "Continuous improvements", basic: false, pro: true }
+    - { label: "PCs covered", basic: "Free on any PC", pro: "Up to {maxPcs} PCs per licence" }
+
+guarantee:
+  title: "{refundDays}-day money-back guarantee"
+  text: "If {product} isn't right for you, email us within {refundDays} days of your first purchase and you'll get a full refund."
+  link: "Read the refund policy"
+
+help: "Need help choosing? [Download it free](/download) and use Pro for {trialDays} days first. You can decide later."
+
+faq:
+  title: "Questions about pricing"
+
+messages:
+  notReady: "Checkout isn't connected yet. Please try again soon, or email {supportEmail}."
+  error: "The checkout couldn't open. Please check your connection and try again, or email {supportEmail}."

@@ -1,0 +1,34 @@
+---
+/** Pagefind search (index built after `astro build`). Loads its script only on help pages. */
+import { useT, type Locale } from '~/i18n';
+const t = useT(Astro.props.locale as Locale);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<div class="docs-search" role="search" aria-label={t('docs.search')}>
+  <div id="docs-search" data-bundle={`${base}/pagefind/`} data-placeholder={t('docs.search')}></div>
+  <noscript><p class="note">{t('docs.searchNote')}</p></noscript>
+</div>
+<script>
+  const el = document.getElementById('docs-search');
+  if (el) {
+    const bundle = el.dataset.bundle!;
+    const css = document.createElement('link');
+    css.rel = 'stylesheet'; css.href = `${bundle}pagefind-ui.css`;
+    document.head.appendChild(css);
+    const s = document.createElement('script');
+    s.src = `${bundle}pagefind-ui.js`;
+    s.onload = () => {
+      // @ts-expect-error provided by pagefind-ui.js
+      new window.PagefindUI({ element: '#docs-search', showImages: false, resetStyles: false, translations: { placeholder: el.dataset.placeholder } });
+    };
+    s.onerror = () => { el.innerHTML = '<p class="note">Search is available on the built site.</p>'; };
+    document.head.appendChild(s);
+  }
+</script>
+<style is:global>
+  .docs-search { --pagefind-ui-scale: 0.85; --pagefind-ui-primary: var(--accent); --pagefind-ui-text: var(--fg); --pagefind-ui-background: var(--surface); --pagefind-ui-border: var(--line-strong); --pagefind-ui-tag: var(--surface-2); --pagefind-ui-border-width: 1px; --pagefind-ui-border-radius: 8px; --pagefind-ui-font: var(--font); }
+  .docs-search .note { color: var(--muted); font-size: var(--step--1); }
+  .docs-search .pagefind-ui__search-input { color: var(--fg); }
+  .docs-search .pagefind-ui__result-link { color: var(--accent); }
+  .docs-search .pagefind-ui__result-excerpt, .docs-search .pagefind-ui__message { color: var(--muted); }
+</style>

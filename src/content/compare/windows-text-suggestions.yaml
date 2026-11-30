@@ -1,0 +1,42 @@
+# VERIFY BEFORE PUBLISHING: every figure below is seed data from the brief, not yet checked.
+name: Windows text suggestions
+order: 4
+verified: false
+checkedOn: "TODO"
+sources:
+  - { label: "Microsoft Support: text suggestions", url: "https://support.microsoft.com/windows" }
+pricePerYear: 0
+priceNote: "Free, built into Windows; off by default"
+teaser:
+  allApps: { v: yes }
+  onDevice: { v: no, note: "No AI clean-up" }
+  autoFix: { v: no, note: "Suggestions only" }
+  tabPrediction: { v: partly, note: "Single words, picked with the arrow keys" }
+  keepsVoice: { v: yes }
+strengths:
+  - "Free and already on your PC"
+  - "Works in many languages"
+
+# ---- full comparison page (/compare/windows-text-suggestions). VERIFY BEFORE PUBLISHING. ----
+title: "{product} vs Windows 11 text suggestions"
+description: "Windows text suggestions are free and built in. Here is what they do on a physical keyboard, what they don't, and when {product} is worth adding."
+summary: "Windows has free text suggestions built in, but they are off by default for a physical keyboard and suggest single words. {product} adds automatic fixes for typing slips, a sentence clean-up by an AI on your PC, and Tab to finish words and your own phrases. If single-word suggestions are enough for you, Windows is free. If you want fewer typos, {product} does much more."
+table:
+  - { label: "Price", us: { v: info, note: "Basic free; Pro {annualPrice} a year" }, them: { v: yes, note: "Free, built in" } }
+  - { label: "Fixes typing slips automatically", us: { v: yes }, them: { v: no, note: "Suggestions only" } }
+  - { label: "AI sentence clean-up", us: { v: yes, note: "On your PC" }, them: { v: no } }
+  - { label: "Word suggestions", us: { v: yes, note: "Tab to take one; learns your phrases" }, them: { v: partly, note: "Single words, picked with the arrow keys" } }
+  - { label: "Turned on by default", us: { v: yes }, them: { v: no } }
+  - { label: "Languages", us: { v: info, note: "English only" }, them: { v: yes, note: "Many languages" } }
+betterUs:
+  - "You want slips fixed for you, not just suggestions."
+  - "You want whole sentences tidied: capitals, apostrophes, joined words."
+  - "You want suggestions that learn your own phrases."
+betterThem:
+  - "You only want occasional single-word suggestions, for free."
+  - "You type in many languages and want suggestions in each."
+faq:
+  - q: "How do I turn on Windows text suggestions?"
+    a: "In Windows 11, open **Settings › Time & language › Typing** and turn on text suggestions for the physical keyboard."
+  - q: "Should I turn them off if I use {product}?"
+    a: "Two sets of suggestions at once can be busy. Many people turn the Windows ones off, but you don't have to."

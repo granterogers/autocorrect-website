@@ -1,0 +1,91 @@
+---
+/**
+ * The before/after motif. In `text`, [typed|fixed] is a slip that corrects itself and {typed|suggested} is a word that
+ * Tab finishes. Screen readers get the finished sentence only. With reduced motion, the slip is shown struck through
+ * next to its fix, with no movement.
+ * mode="loop": plays on a loop (hero). mode="scroll": plays once as it scrolls into view, where the browser supports
+ * scroll-driven animation; elsewhere it shows the struck-through state.
+ */
+interface Props { text: string; mode?: 'loop' | 'scroll'; class?: string; showKey?: boolean }
+const { text, mode = 'loop', class: cls, showKey = false } = Astro.props;
+
+type Part = { kind: 'text'; t: string } | { kind: 'fix'; bad: string; good: string; i: number } | { kind: 'tab'; typed: string; ghost: string };
+const parts: Part[] = [];
+const re = /\[([^|\]]+)\|([^\]]+)\]|\{([^|}]+)\|([^}]+)\}/g;
+let last = 0, fixIndex = 0, m: RegExpExecArray | null;
+while ((m = re.exec(text))) {
+  if (m.index > last) parts.push({ kind: 'text', t: text.slice(last, m.index) });
+  if (m[1] !== undefined) parts.push({ kind: 'fix', bad: m[1], good: m[2], i: Math.min(fixIndex++, 2) });
+  else parts.push({ kind: 'tab', typed: m[3], ghost: m[4] });
+  last = re.lastIndex;
+}
+if (last < text.length) parts.push({ kind: 'text', t: text.slice(last) });
+const finalText = parts.map((p) => (p.kind === 'text' ? p.t : p.kind === 'fix' ? p.good : p.typed + p.ghost)).join('');
+const hasTab = parts.some((p) => p.kind === 'tab');
+---
+<span class:list={['typofix', `typofix--${mode}`, cls]}>
+  <span class="visually-hidden">{finalText}</span>
+  <span class="tf-visual" aria-hidden="true">{parts.map((p) =>
+    p.kind === 'text' ? p.t
+    : p.kind === 'fix' ? <span class={`tf-fix tf-fix--${p.i}`}><span class="tf-bad">{p.bad}</span><span class="tf-good">{p.good}</span></span>
+    : <span class="tf-tab">{p.typed}<span class="tf-ghost"><span class="tf-ghost-g">{p.ghost}</span><span class="tf-ghost-t">{p.ghost}</span></span></span>
+  )}{hasTab && showKey && <kbd class="tf-key">Tab</kbd>}</span>
+</span>
+
+<style>
+  .typofix { display: inline; }
+  /* Loop mode swaps the words by width (max-width), so the line closes up with no gap. */
+  .tf-fix, .tf-ghost { display: inline-flex; vertical-align: bottom; }
+  .tf-bad, .tf-good, .tf-ghost-g, .tf-ghost-t { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; }
+  .tf-bad { text-decoration: underline wavy var(--slip); text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; padding-bottom: 0.15em; margin-bottom: -0.15em; }
+  .tf-good, .tf-ghost-t { max-width: 0; }
+  .tf-ghost-g { color: var(--muted); max-width: 0; }
+  .tf-key { margin-left: 0.6rem; font-size: 0.75em; vertical-align: 0.1em; }
+
+  /* Every change is an instant swap (steps), so no frame ever shows half-faded, low-contrast text.
+     loop: slip 1 at 12%, slip 2 at 26%, slip 3 at 40%, ghost shows at 46%, Tab at 62%; hold, then reset. 10 s. */
+  @media (prefers-reduced-motion: no-preference) {
+    .typofix--loop .tf-fix--0 .tf-bad { animation: tf-out-0 10s steps(1, end) infinite; }
+    .typofix--loop .tf-fix--0 .tf-good { animation: tf-in-0 10s steps(1, end) infinite; }
+    .typofix--loop .tf-fix--1 .tf-bad { animation: tf-out-1 10s steps(1, end) infinite; }
+    .typofix--loop .tf-fix--1 .tf-good { animation: tf-in-1 10s steps(1, end) infinite; }
+    .typofix--loop .tf-fix--2 .tf-bad { animation: tf-out-2 10s steps(1, end) infinite; }
+    .typofix--loop .tf-fix--2 .tf-good { animation: tf-in-2 10s steps(1, end) infinite; }
+    .typofix--loop .tf-ghost-g { animation: tf-ghost-g 10s steps(1, end) infinite; }
+    .typofix--loop .tf-ghost-t { animation: tf-ghost-t 10s steps(1, end) infinite; }
+    .typofix--loop .tf-key { animation: tf-key 10s steps(1, end) infinite; }
+  }
+  @keyframes tf-out-0 { 0%, 11% { max-width: 12ch; opacity: 1; } 12%, 97% { max-width: 0; opacity: 0; } 98%, 100% { max-width: 12ch; opacity: 1; } }
+  @keyframes tf-in-0 { 0%, 11% { max-width: 0; opacity: 0; } 12%, 97% { max-width: 12ch; opacity: 1; } 98%, 100% { max-width: 0; opacity: 0; } }
+  @keyframes tf-out-1 { 0%, 25% { max-width: 12ch; opacity: 1; } 26%, 97% { max-width: 0; opacity: 0; } 98%, 100% { max-width: 12ch; opacity: 1; } }
+  @keyframes tf-in-1 { 0%, 25% { max-width: 0; opacity: 0; } 26%, 97% { max-width: 12ch; opacity: 1; } 98%, 100% { max-width: 0; opacity: 0; } }
+  @keyframes tf-out-2 { 0%, 39% { max-width: 12ch; opacity: 1; } 40%, 97% { max-width: 0; opacity: 0; } 98%, 100% { max-width: 12ch; opacity: 1; } }
+  @keyframes tf-in-2 { 0%, 39% { max-width: 0; opacity: 0; } 40%, 97% { max-width: 12ch; opacity: 1; } 98%, 100% { max-width: 0; opacity: 0; } }
+  @keyframes tf-ghost-g { 0%, 45% { max-width: 0; opacity: 0; } 47%, 61% { max-width: 12ch; opacity: 1; } 62%, 100% { max-width: 0; opacity: 0; } }
+  @keyframes tf-ghost-t { 0%, 61% { max-width: 0; } 62%, 97% { max-width: 12ch; } 98%, 100% { max-width: 0; } }
+  @keyframes tf-key {
+    0%, 58% { transform: none; border-bottom-width: 2px; background: var(--surface); color: var(--fg); }
+    60%, 64% { transform: translateY(1px); border-bottom-width: 1px; background: var(--accent); color: var(--on-accent); }
+    68%, 100% { transform: none; border-bottom-width: 2px; background: var(--surface); color: var(--fg); }
+  }
+
+  /* Static state (scroll mode without browser support, and reduced motion): slip struck through beside its fix. */
+  .typofix--scroll .tf-bad { text-decoration: line-through; text-decoration-color: var(--slip); color: var(--muted); margin-right: 0.35em; }
+  .typofix--scroll .tf-good { max-width: none; }
+  /* scroll: corrects itself as it comes into view, where scroll-driven animation is supported. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .typofix--scroll .tf-bad { margin-right: 0; color: inherit; text-decoration: underline wavy var(--slip); animation: tf-scroll-out steps(1, end) both; animation-timeline: view(); animation-range: entry 80% cover 45%; }
+      .typofix--scroll .tf-good { animation: tf-scroll-in steps(1, end) both; animation-timeline: view(); animation-range: entry 80% cover 45%; }
+    }
+  }
+  @keyframes tf-scroll-out { 0%, 60% { max-width: 12ch; opacity: 1; } 75%, 100% { max-width: 0; opacity: 0; } }
+  @keyframes tf-scroll-in { 0%, 60% { max-width: 0; opacity: 0; } 75%, 100% { max-width: 12ch; opacity: 1; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tf-bad, .tf-good, .tf-ghost-g, .tf-ghost-t, .tf-key { animation: none !important; }
+    .tf-bad { text-decoration: line-through; text-decoration-color: var(--slip); color: var(--muted); margin-right: 0.35em; }
+    .tf-good, .tf-ghost-t { max-width: none; opacity: 1; }
+    .tf-ghost-g { max-width: 0; }
+  }
+</style>

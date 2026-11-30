@@ -1,0 +1,7 @@
+---
+/** A visible note on a placeholder, shown only while PUBLIC_SHOW_TODOS is on. */
+import { site } from '~/config/site';
+interface Props { text: string }
+const { text } = Astro.props;
+---
+{site.flags.showTodos && <span class="todo">{text}</span>}

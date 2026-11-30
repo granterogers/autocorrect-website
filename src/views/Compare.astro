@@ -1,0 +1,112 @@
+---
+/** One comparison page, filled from src/content/compare/<slug>.yaml. Fair to the other product, with sources. */
+import Page from '~/layouts/Page.astro';
+import Icon from '~/components/Icon.astro';
+import Todo from '~/components/Todo.astro';
+import DownloadCta from '~/components/DownloadCta.astro';
+import DownloadNote from '~/components/DownloadNote.astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { site } from '~/config/site';
+import { useT, localisedPath, type Locale } from '~/i18n';
+import { fill, usd } from '~/lib/fill';
+import { inline } from '~/lib/inline';
+import { faqPage } from '~/lib/jsonld';
+interface Props { locale: Locale; entry: CollectionEntry<'compare'> }
+const { locale, entry } = Astro.props;
+const t = useT(locale);
+const L = (p: string) => localisedPath(p, locale);
+const d = entry.data;
+const others = (await getCollection('compare')).filter((c) => c.id !== entry.id).sort((a, b) => a.data.order - b.data.order);
+const icon = { yes: 'check', no: 'cross', partly: 'partly', info: 'info' } as const;
+const word = { yes: t('compare.yes'), no: t('compare.no'), partly: '', info: '' };
+const path = `/compare/${entry.id}`;
+const price = d.pricePerYear === null ? '—' : d.pricePerYear === 0 ? t('compare.free') : t('compare.about', { price: usd(Math.round(d.pricePerYear)) });
+---
+<Page locale={locale} title={d.title ?? `{product} vs ${d.name}`} description={d.description ?? d.priceNote} heading={`{product} vs ${d.name}`}
+  lede={d.summary} crumbs={[{ label: `{product} vs ${d.name}`, href: path }]} jsonLd={d.faq?.length ? [faqPage(d.faq)] : []}>
+  {!d.verified && <p slot="head"><Todo text="Competitor facts are unverified seed data. Check every line and set verified: true and checkedOn." /></p>}
+
+  <section class="section" aria-labelledby="table-title">
+    <div class="container">
+      <h2 id="table-title" class="h">{t('compare.tableTitle')}</h2>
+      <div class="table-wrap" role="region" aria-labelledby="table-title" tabindex="0">
+        <table>
+          <thead><tr><th scope="col"><span class="visually-hidden">{t('compare.feature')}</span></th><th scope="col" class="us">{site.product.name}</th><th scope="col">{d.name}</th></tr></thead>
+          <tbody>
+            {(d.table ?? []).map((r) => (
+              <tr>
+                <th scope="row">{fill(r.label)}</th>
+                {[r.us, r.them].map((cell, i) => (
+                  <td class:list={[i === 0 && 'us']}><span class={`cell cell--${cell.v}`}><Icon name={icon[cell.v]} /><span>{cell.note ? fill(cell.note) : word[cell.v]}</span></span></td>
+                ))}
+              </tr>
+            ))}
+            <tr>
+              <th scope="row">{t('compare.perYear')}</th>
+              <td class="us">{fill('{annualPrice} (Pro). Basic is free.')}</td>
+              <td>{price}<span class="note">{d.priceNote}</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-label={t('compare.betterUs')}>
+    <div class="container two">
+      <div class="col">
+        <h2>{t('compare.betterUs')}</h2>
+        <ul>{(d.betterUs ?? []).map((x) => <li><Icon name="check" /><span>{fill(x)}</span></li>)}</ul>
+      </div>
+      <div class="col">
+        <h2>{t('compare.better', { name: d.name })}</h2>
+        <ul>{(d.betterThem ?? []).map((x) => <li><Icon name="check" /><span>{fill(x)}</span></li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  {d.faq?.length && (
+    <section class="section" aria-labelledby="faq-title">
+      <div class="container">
+        <h2 id="faq-title" class="h">{t('faq.title')}</h2>
+        <dl class="qa">{d.faq.map((q) => <div><dt>{fill(q.q)}</dt><dd set:html={inline(q.a, locale)} /></div>)}</dl>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--tint" aria-labelledby="src-title">
+    <div class="container stack small">
+      <h2 id="src-title" class="h">{t('compare.sources')}</h2>
+      <p>{t('compare.verifyNote', { date: d.checkedOn })}</p>
+      <ul>{d.sources.map((s) => <li><a href={s.url} rel="noopener">{s.label}</a></li>)}</ul>
+      <h2 class="h">{t('compare.others')}</h2>
+      <ul>{others.map((o) => <li><a href={L(`/compare/${o.id}`)}>{fill(`{product} vs ${o.data.name}`)}</a></li>)}</ul>
+      <div class="cta"><DownloadCta locale={locale} from={`compare-${entry.id}`} note={false} /><DownloadNote locale={locale} /></div>
+    </div>
+  </section>
+</Page>
+<style>
+  .h { font-size: var(--step-2); margin-bottom: 1.25rem; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); max-width: 56rem; }
+  table { border-collapse: collapse; width: 100%; min-width: 34rem; }
+  th, td { text-align: left; vertical-align: top; padding: 0.85rem 1rem; border-bottom: 1px solid var(--line); }
+  tbody tr:last-child > * { border-bottom: 0; }
+  thead th { color: var(--muted); font-size: 0.95rem; }
+  thead th.us { color: var(--accent); }
+  tbody th { font-weight: 600; width: 34%; }
+  td.us { background: var(--accent-soft); }
+  .cell { display: inline-flex; gap: 0.45rem; align-items: flex-start; }
+  .cell :global(svg) { width: 1.15em; height: 1.15em; flex: none; margin-top: 0.2em; color: var(--muted); }
+  .cell--yes :global(svg) { color: var(--ok); }
+  .note { display: block; font-size: var(--step--1); color: var(--muted); }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 2rem; }
+  .col h2 { font-size: var(--step-1); margin-bottom: 1rem; }
+  .col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+  .col li { display: flex; gap: 0.6rem; align-items: flex-start; }
+  .col li :global(svg) { color: var(--ok); width: 1.2em; height: 1.2em; flex: none; margin-top: 0.2em; }
+  .qa { margin: 0; display: grid; gap: 1.25rem; max-width: 46rem; }
+  .qa dt { font-weight: 700; margin-bottom: 0.3rem; }
+  .qa dd { margin: 0; color: var(--muted); }
+  .small ul { margin: 0; padding-left: 1.2em; }
+  .cta { display: grid; gap: 0.5rem; justify-items: start; margin-top: 1.5rem; }
+</style>

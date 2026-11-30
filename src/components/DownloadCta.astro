@@ -1,0 +1,29 @@
+---
+/**
+ * The main download button. On phones and tablets (class "is-mobile" on <html>, set before paint in Base.astro) it
+ * becomes "Email me the download link", because the app is for Windows PCs.
+ */
+import Icon from './Icon.astro';
+import { site } from '~/config/site';
+import { useT, localisedPath, type Locale } from '~/i18n';
+interface Props { locale: Locale; from: string; note?: boolean; size?: 'normal' | 'small' }
+const { locale, from, note = true, size = 'normal' } = Astro.props;
+const t = useT(locale);
+const downloadPage = new URL(localisedPath('/download', locale), Astro.site).href;
+const mailto = `mailto:?subject=${encodeURIComponent(t('cta.emailSubject'))}&body=${encodeURIComponent(t('cta.emailBody', { url: downloadPage }))}`;
+const emailHref = site.download.emailLinkFormUrl || mailto;
+const small = size === 'small' ? 'btn--small' : '';
+---
+<a class:list={['btn btn--primary only-desktop', small]} href={localisedPath('/download', locale)} data-event="Download Clicked" data-event-from={from}>
+  <Icon name="download" />{t('cta.download')}
+</a>
+<a class:list={['btn btn--primary only-mobile', small]} href={emailHref} data-event="Email Link Clicked" data-event-from={from}>
+  <Icon name="mail" />{t('cta.emailLink')}
+</a>
+{note && <p class="dl-note only-desktop">{t('cta.downloadNote')}</p>}
+{note && <p class="dl-note only-mobile">{t('cta.emailLinkNote')}</p>}
+<style>
+  .dl-note { font-size: var(--step--1); color: var(--muted); max-width: 34ch; }
+  .btn.only-mobile { display: none; }
+  :global(html.is-mobile) .btn.only-mobile { display: inline-flex !important; }
+</style>

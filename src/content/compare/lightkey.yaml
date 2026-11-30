@@ -1,0 +1,40 @@
+# VERIFY BEFORE PUBLISHING: every figure below is seed data from the brief, not yet checked.
+name: Lightkey
+order: 3
+verified: false
+checkedOn: "TODO"
+sources:
+  - { label: "Lightkey Pro", url: "https://www.lightkey.io/download-lightkey-pro" }
+pricePerYear: 49.95
+priceNote: "Pro, $49.95 a year"
+teaser:
+  allApps: { v: partly, note: "Many Windows apps" }
+  onDevice: { v: yes, note: "Prediction on your PC, no AI grammar" }
+  autoFix: { v: partly, note: "Spelling only" }
+  tabPrediction: { v: yes, note: "Long predictions" }
+  keepsVoice: { v: yes }
+strengths:
+  - "Long, multi-word predictions"
+  - "More than 80 languages"
+
+# ---- full comparison page (/compare/lightkey). VERIFY BEFORE PUBLISHING. ----
+title: "{product} vs Lightkey: predictive text for Windows"
+description: "{product} and Lightkey compared fairly: word prediction on a physical keyboard, automatic slip fixes, AI sentence clean-up, languages and price."
+summary: "Lightkey is a predictive-text tool for Windows with long, multi-word predictions in many languages. {product} focuses on fixing typing slips, with an AI sentence clean-up on your PC, and also finishes words with Tab. If prediction in many languages is your main need, look at Lightkey. If you want fewer typos in English, {product} does more for that."
+table:
+  - { label: "Runs on your PC", us: { v: yes }, them: { v: yes, note: "Prediction runs on your PC" } }
+  - { label: "Fixes typing slips automatically", us: { v: yes }, them: { v: partly, note: "Spelling only" } }
+  - { label: "AI sentence clean-up", us: { v: yes }, them: { v: no } }
+  - { label: "Word prediction", us: { v: yes, note: "Words and your repeated phrases" }, them: { v: yes, note: "Long, multi-word predictions" } }
+  - { label: "Languages", us: { v: info, note: "English only" }, them: { v: yes, note: "More than 80" } }
+  - { label: "Free plan", us: { v: yes, note: "Basic, forever" }, them: { v: info, note: "Check their site" } }
+betterUs:
+  - "Your main problem is typing slips, not typing speed."
+  - "You want whole sentences tidied when you pause: capitals, apostrophes, joined words."
+  - "You write mostly in English."
+betterThem:
+  - "You want long predictions that finish several words at once."
+  - "You type in many languages and want prediction in each."
+faq:
+  - q: "Can I use both?"
+    a: "Two tools that show suggestions at the same time can get in each other's way. If you try both, turn off Tab suggestions in one of them."

@@ -1,0 +1,21 @@
+---
+/** Visible breadcrumb trail. The matching BreadcrumbList structured data comes from lib/jsonld.ts. */
+import { localisedPath, useT, type Locale } from '~/i18n';
+interface Props { items: { label: string; href?: string }[]; locale: Locale }
+const { items, locale } = Astro.props;
+const t = useT(locale);
+---
+<nav class="crumbs" aria-label={t('crumbs.label')}>
+  <ol>
+    <li><a href={localisedPath('/', locale)}>{t('crumbs.home')}</a></li>
+    {items.map((i, n) => (
+      <li>{i.href && n < items.length - 1 ? <a href={localisedPath(i.href, locale)}>{i.label}</a> : <span aria-current="page">{i.label}</span>}</li>
+    ))}
+  </ol>
+</nav>
+<style>
+  .crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; font-size: var(--step--1); color: var(--muted); }
+  .crumbs li + li::before { content: '›'; margin-right: 0.5rem; color: var(--line-strong); }
+  .crumbs a { color: var(--muted); }
+  .crumbs a:hover { color: var(--fg); }
+</style>

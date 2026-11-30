@@ -1,0 +1,8 @@
+{
+  "version": "1.0.0",
+  "date": "2026-11-30",
+  "installerUrl": "https://downloads.example.com/GlobalAutocorrect-Setup.exe",
+  "sha256": "TODO-sha256-from-release-pipeline",
+  "installerSizeMB": null,
+  "modelDownloadGB": 5.5
+}

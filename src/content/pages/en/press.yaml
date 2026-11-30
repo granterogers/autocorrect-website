@@ -1,0 +1,53 @@
+# /press: press kit. Facts come from src/config/site.ts through tokens. Logo files are built by `npm run brand`.
+meta:
+  title: "{product} press kit: logo, screenshots and facts"
+  description: "Logo, screenshots, short and long descriptions and a fact sheet for {product}, the private AI autocorrect for Windows."
+headline: "Press kit"
+lede: "Everything you need to write about {product}. For questions or interviews, email {pressEmail}."
+crumb: "Press"
+
+sections:
+  - type: text
+    title: "Short description"
+    body:
+      - "{product} fixes English typing slips in every Windows app, tidies each sentence when you pause, and finishes words with Tab. The AI runs on your own PC, so your typing never leaves it."
+
+  - type: text
+    title: "Long description"
+    tint: true
+    body:
+      - "{product} is a small Windows app that fixes typing slips as you type, in Outlook, Teams, Word, your browser and most other apps. Obvious slips like “teh” are fixed the moment you finish a word. When you pause, a small AI model on your PC reads the sentence and fixes what a dictionary can't, such as missing apostrophes and capitals or words joined by mistake. A faint suggestion finishes your words when you press Tab."
+      - "Unlike cloud writing tools, {product} runs entirely on the user's PC. No typed text is sent anywhere. It keeps the writer's own words and spelling: it doesn't rewrite or rephrase. It is made by {maker}, an independent developer in the UK."
+
+  - type: facts
+    title: "Fact sheet"
+    items:
+      - { label: "Name", value: "{product}" }
+      - { label: "Maker", value: "{maker}, independent developer, {country}" }
+      - { label: "Platform", value: "Windows {windowsVersions}, 64-bit" }
+      - { label: "Price", value: "Basic: free. Pro: {monthlyPrice} a month or {annualPrice} a year. {trialDays}-day Pro trial, no card." }
+      - { label: "Privacy", value: "The AI runs on the user's PC. 0 bytes of typed text are sent anywhere." }
+      - { label: "Accuracy", value: "{fixedPercent} of typing slips fixed on {heldOutMessages} unseen test messages; about 1 in {falseChangeOneIn} correct words changed by mistake (developer's own measurements, [method](/how-we-measure))." }
+      - { label: "Speed", value: "{cleanupMs} ms for a typical AI clean-up on a mid-range NVIDIA graphics card." }
+      - { label: "Languages", value: "Corrects English only; works with any keyboard layout." }
+      - { label: "Website", value: "{domain}" }
+      - { label: "Current version", value: "{version}" }
+
+  - type: downloads
+    title: "Logo and screenshots"
+    intro: "You may use these to write about {product}. Please don't change the logo."
+    tint: true
+    items:
+      - { label: "Logo mark (SVG)", href: "/press/logo-mark.svg", note: "Any size" }
+      - { label: "Logo mark (PNG, 1024 × 1024)", href: "/press/logo-mark-1024.png" }
+      - { label: "Logo mark (PNG, 512 × 512)", href: "/press/logo-mark-512.png" }
+      - { label: "Logo with name, for light backgrounds (SVG)", href: "/press/logo-wordmark-light.svg" }
+      - { label: "Logo with name, for light backgrounds (PNG, 1600 px wide)", href: "/press/logo-wordmark-light.png" }
+      - { label: "Logo with name, for dark backgrounds (SVG)", href: "/press/logo-wordmark-dark.svg" }
+      - { label: "Logo with name, for dark backgrounds (PNG, 1600 px wide)", href: "/press/logo-wordmark-dark.png" }
+      - { label: "Screenshot: Clean-up settings (light)", href: "/press/screenshot-clean-up-light.png" }
+      - { label: "Screenshot: Clean-up settings (dark)", href: "/press/screenshot-clean-up-dark.png" }
+      - { label: "Screenshot: Prediction settings (light)", href: "/press/screenshot-prediction-light.png" }
+      - { label: "Screenshot: Home (light)", href: "/press/screenshot-home-light.png" }
+      - { label: "Demo video (MP4, 1600×1000, 30 seconds, no sound)", href: "/media/demo.mp4", note: "Recorded from the real app. English captions: demo.vtt" }
+      - { label: "Demo video captions (WebVTT)", href: "/media/demo.vtt" }

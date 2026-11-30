@@ -1,0 +1,56 @@
+---
+import Page from '~/layouts/Page.astro';
+import { useT, localisedPath, type Locale } from '~/i18n';
+import { fill } from '~/lib/fill';
+import { postsFor, slugOf, formatDate } from '~/lib/collections';
+import { pageCopy } from '~/lib/content';
+interface Props { locale: Locale; tag?: string }
+const { locale, tag } = Astro.props;
+const t = useT(locale);
+const L = (p: string) => localisedPath(p, locale);
+const copy = await pageCopy('blog', locale);
+const all = await postsFor(locale);
+const posts = tag ? all.filter((p) => p.data.tags.includes(tag)) : all;
+const tags = [...new Set(all.flatMap((p) => p.data.tags))].sort();
+const crumbs = [{ label: t('blog.title'), href: '/blog' }, ...(tag ? [{ label: tag, href: `/blog/tags/${tag}` }] : [])];
+---
+<Page locale={locale} title={tag ? `${t('blog.tagged', { tag })} · {product}` : copy.meta.title} description={copy.meta.description}
+  heading={tag ? t('blog.tagged', { tag }) : copy.headline} lede={tag ? undefined : copy.lede} crumbs={crumbs}>
+  <link slot="meta" rel="alternate" type="application/rss+xml" title={t('blog.rss')} href={L('/blog/rss.xml')} />
+  <div class="container wrap">
+    {posts.length === 0 && <p class="empty">{t('blog.empty')}</p>}
+    <ul class="posts">
+      {posts.map((p) => (
+        <li>
+          <article>
+            {p.data.draft && <p class="draft">{t('blog.draft')}</p>}
+            <h2><a href={L(`/blog/${slugOf(p.id)}`)}>{fill(p.data.title)}</a></h2>
+            <p class="meta"><time datetime={p.data.pubDate.toISOString()}>{formatDate(p.data.pubDate)}</time></p>
+            <p>{fill(p.data.description)}</p>
+          </article>
+        </li>
+      ))}
+    </ul>
+    <aside class="side">
+      {tags.length > 0 && <h2>{t('blog.allTags')}</h2>}
+      <ul class="tags">{tags.map((x) => <li><a href={L(`/blog/tags/${x}`)} aria-current={x === tag ? 'page' : undefined}>{x}</a></li>)}</ul>
+      <p><a href={L('/blog/rss.xml')}>{t('blog.rss')}</a></p>
+    </aside>
+  </div>
+</Page>
+<style>
+  .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 14rem; gap: 3rem; padding-block: 2.5rem 4rem; }
+  .posts { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; max-width: 46rem; }
+  .posts article { display: grid; gap: 0.4rem; padding-bottom: 2rem; border-bottom: 1px solid var(--line); }
+  .posts h2 { font-size: var(--step-2); }
+  .posts h2 a { color: var(--fg); text-decoration: none; }
+  .posts h2 a:hover { color: var(--accent); text-decoration: underline; }
+  .empty { color: var(--muted); }
+  .meta { color: var(--muted); font-size: var(--step--1); }
+  .draft { justify-self: start; font-size: 0.8rem; font-weight: 700; background: var(--todo-bg); color: var(--todo-fg); padding: 0.15rem 0.5rem; border-radius: 4px; }
+  .side h2 { font-size: 1rem; margin-bottom: 0.6rem; }
+  .tags { list-style: none; margin: 0 0 1.25rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tags a { display: inline-block; padding: 0.3rem 0.75rem; border: 1px solid var(--line-strong); border-radius: 999px; text-decoration: none; color: var(--fg); font-size: 0.95rem; }
+  .tags a[aria-current='page'] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  @media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); } }
+</style>

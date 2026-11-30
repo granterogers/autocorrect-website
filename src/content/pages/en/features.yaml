@@ -1,0 +1,132 @@
+# /features. Section types are listed at the top of src/views/ContentPage.astro.
+meta:
+  title: "{product} features: system-wide autocorrect for Windows"
+  description: "Instant spelling fixes, AI sentence clean-up on your PC, Tab to finish words, per-app control, a personal dictionary and one-key undo. In every Windows app."
+headline: "Everything {product} does"
+lede: "System-wide spell check and autocorrect for Windows, with a small AI that runs on your PC. Here is each part in detail."
+crumb: "Features"
+
+sections:
+  - type: text
+    id: instant
+    title: "Instant fixes"
+    plan: basic
+    body:
+      - "Obvious slips are fixed the moment you finish a word. You press space, and “teh” is already “the”. No AI is needed, so there is no waiting."
+      - "It also tidies the small things: one space instead of two, a capital at the start of a sentence, “i” on its own as “I”, and no space before a full stop. Names with dots like `.NET` or `index.html`, emoticons, abbreviations and code are left alone."
+    bullets:
+      - "Common spelling slips, doubled and swapped letters"
+      - "Spacing and capitals tidied as you type"
+      - "Works in Basic, which is free forever"
+    video:
+      webm: /media/clip-instant.webm
+      mp4: /media/clip-instant.mp4
+      captions: /media/clip-instant.vtt
+      width: 800
+      height: 500
+      alt: "In an email in Microsoft Word, “recieve” changes to “receive” and “teh” changes to “the” as each word ends. After a short pause, the AI fixes “tomorow” to “tomorrow”."
+
+  - type: text
+    id: cleanup
+    title: "Sentence clean-up when you pause"
+    plan: pro
+    tint: true
+    flip: true
+    body:
+      - "When you stop typing for a moment, a small language model on your PC reads the whole sentence. It fixes what a dictionary can't: words joined or split by mistake, missing apostrophes and capitals, and small grammar slips."
+      - "A typical clean-up takes about {cleanupMs} ms on a supported graphics card. It runs only when you pause, so it never slows your typing. Strict safety rules throw away any AI change that would alter a number, a name or your meaning."
+    bullets:
+      - "“Ill send it by friday .” becomes “I'll send it by Friday.”"
+      - "Choose how bold it is: Cautious, Standard or Bold"
+      - "Choose how long to wait after you stop typing"
+    screenshot: clean-up
+    screenshotAlt: "The Clean-up page in {product} Settings, with the pause time and how bold the corrections are"
+
+  - type: text
+    id: tab
+    title: "Tab to finish words"
+    plan: pro
+    body:
+      - "A faint suggestion appears after your cursor as you type. Press **Tab** to take it, or keep typing to ignore it. It works with a normal physical keyboard, in every app."
+      - "Suggestions come from everyday English and from the words you use most, separately for each app. What you write in Teams is preferred in Teams. After you type a phrase a few times, like “Let me know if you have any questions”, Tab can finish it for you."
+    bullets:
+      - "Learns on your PC only, never whole sentences, numbers or email addresses"
+      - "Phrases are stored encrypted for your Windows account"
+      - "Forget everything it learnt with one button"
+    screenshot: prediction
+    screenshotAlt: "The Prediction page in {product} Settings, with options to suggest the next word and learn repeated phrases"
+
+  - type: cards
+    id: voice
+    title: "Fixes mistakes, not your voice"
+    intro: "{product} corrects what you meant to type. It doesn't decide what you should say."
+    tint: true
+    items:
+      - icon: quote
+        title: "No rewrites"
+        body: "It never swaps your words for synonyms and never rephrases your sentences."
+      - icon: globe
+        title: "Keeps your spelling"
+        body: "British or American: it keeps the spelling you use and never changes one to the other."
+      - icon: undo
+        title: "It would rather leave a slip"
+        body: "When it isn't sure, it does nothing. In our tests, about 1 in {falseChangeOneIn} correct words was changed by mistake. [How we measure](/how-we-measure)."
+
+  - type: text
+    id: undo
+    title: "One-key undo and your dictionary"
+    body:
+      - "Didn't want a change? Press **{undoShortcut}** anywhere in that text box and the word goes back to what you typed. {product} adds it to your personal dictionary, so it won't change that word again. Your app's own **Ctrl+Z** is never touched."
+      - "You can also add words yourself: names, product names, company words. If you type a new word a few times, {product} can learn it by itself."
+    screenshot: dictionary
+    screenshotAlt: "The Dictionary page in {product} Settings, with your own words and the option to learn a word after typing it three times"
+
+  - type: text
+    id: apps
+    title: "You decide where it works"
+    tint: true
+    flip: true
+    body:
+      - "{product} works in apps that share their text with Windows, and most do. Where an app doesn't, it does nothing rather than guess."
+      - "It skips password fields, terminals, code editors, password managers, remote desktop, games and windows running as administrator automatically. You can add any other app to the list, or take one off."
+    screenshot: apps
+    screenshotAlt: "The Apps page in {product} Settings, listing the apps it leaves alone"
+    link: { label: "How to turn it off in an app", href: "/docs/excluding-an-app" }
+
+  - type: text
+    id: english-mode
+    title: "Other languages: the English-mode shortcut"
+    body:
+      - "{product} corrects English only and works with any keyboard layout. If you also write in another language, press **{englishShortcut}** to turn English mode off while you write it, and press it again to turn it back on."
+    link: { label: "More about English mode", href: "/docs/english-mode" }
+
+  - type: shortcuts
+    id: shortcuts
+    title: "Keyboard shortcuts"
+    intro: "You can change each one in **Settings › Shortcuts**."
+    head: ["What it does", "Keys", ""]
+    rows:
+      - { what: "Take the suggestion", keys: "Tab", note: "Only while a suggestion is showing." }
+      - { what: "Undo the last correction", keys: "{undoShortcut}", note: "From anywhere in the same text box. It also adds the word to your dictionary." }
+      - { what: "Pause or resume", keys: "{pauseShortcut}", note: "Or click the tray icon." }
+      - { what: "Turn English mode on or off", keys: "{englishShortcut}", note: "For writing in another language." }
+
+  - type: text
+    id: performance
+    title: "Performance and battery"
+    tint: true
+    body:
+      - "The AI loads when you start typing and frees its memory after a while without typing. You can choose 5, 15, 30 or 60 minutes. It reloads in a few seconds, usually before you need it, and instant fixes keep working while it loads."
+      - "While it's loaded, it uses about {aiMemoryGB} GB of memory. On a laptop, the AI works only when you pause typing, not all the time. Other apps that use the graphics card heavily, such as games or video tools, can make clean-ups slower."
+      - "It's fastest with an {gpuVendor} graphics card. Other PCs use CPU mode, which works but is slower. [See the system requirements](/download#requirements)."
+
+  - type: text
+    id: updates
+    title: "It gets better by itself"
+    body:
+      - "{product} gets regular updates without you doing anything. Most improvements to the corrections arrive in the background, with no new version to install. New versions install when you're away from the keyboard, so they never interrupt your typing."
+      - "No update ever reads or sends what you type. [How local AI works](/privacy)."
+
+  - type: cta
+    title: "Try every feature free for {trialDays} days"
+    intro: "Download {product} and use Pro for {trialDays} days. No card and no sign-up."

@@ -1,0 +1,76 @@
+# /for-non-native-speakers. The first page to translate. Keep the English here as simple as possible.
+meta:
+  title: "English grammar checker for non-native speakers | {product}"
+  description: "Write English at work with fewer mistakes. {product} fixes spelling, capitals, apostrophes and typing slips in every Windows app. Any keyboard. Private."
+headline: "Your English, without the second-guessing."
+lede: "You write emails and chat messages in English every day. {product} fixes the small mistakes for you, in every app, so you can stop checking every word."
+crumb: "For non-native speakers"
+
+sections:
+  - type: text
+    title: "Who it's for"
+    body:
+      - "{product} is for people who write English at work, but English is not their first language."
+      - "Maybe you write emails to clients. Maybe you chat with your team in Teams or Slack. You know what you want to say. But typing fast in English, small mistakes get in."
+      - "{product} fixes those mistakes as you type. People read your ideas, not your typos."
+    demo: "Thanks for your email. I'll send [teh|the] report [ovre|over] the weekend."
+
+  - type: examples
+    title: "What it fixes"
+    intro: "Here are real kinds of mistakes it fixes. These are typing slips: the small errors everyone makes when they type fast."
+    tint: true
+    items:
+      - before: "hi anna, i will join the call at 3"
+        after: "Hi Anna, I will join the call at 3"
+        note: "Capitals"
+      - before: "Its ready. Can you check it tommorow?"
+        after: "It's ready. Can you check it tomorrow?"
+        note: "Apostrophes and spelling"
+      - before: "Please find teh file attached ."
+        after: "Please find the file attached."
+        note: "Spelling and spacing"
+      - before: "We can dicsuss this inthe meeting."
+        after: "We can discuss this in the meeting."
+        note: "Spelling and joined words"
+
+  - type: cards
+    title: "It respects your language"
+    items:
+      - icon: keyboard
+        title: "Keep your keyboard"
+        body: "It works with any keyboard layout. For example, AZERTY in France or QWERTZ in Germany."
+      - icon: globe
+        title: "English only"
+        body: "It corrects English only. It leaves other languages alone."
+      - icon: spark
+        title: "One key for other languages"
+        body: "Writing in your own language? Press **{englishShortcut}** to turn English mode off. Press it again to turn it on."
+      - icon: check
+        title: "Quiet when it isn't sure"
+        body: "If it isn't sure, it does nothing. It would rather leave a mistake than change what you meant."
+
+  - type: text
+    title: "Your work text stays private"
+    tint: true
+    body:
+      - "The AI runs on your own PC. Your emails and messages never go to the internet."
+      - "This is important for work. Contracts, client names and plans stay on your computer."
+    link: { label: "How local AI works", href: "/privacy" }
+
+  - type: text
+    title: "A fair price in every country"
+    body:
+      - "We show prices in your own currency, and Paddle, our payment partner, sets fair local prices for many countries."
+      - "Basic is free forever. Pro is about {annualPerMonthRounded} a month in US dollars, paid once a year. You can try Pro for {trialDays} days first. You don't need a card."
+    link: { label: "See prices in your currency", href: "/pricing" }
+
+  - type: callout
+    tone: limit
+    title: "What it can't do yet"
+    body:
+      - "{product} fixes typing slips: spelling, capitals, apostrophes and spacing. It is not a full grammar teacher."
+      - "It doesn't yet reliably add small missing words like “the” or “a”. For example, “I sent report” stays as it is. It also doesn't change your word choice. We say this so you know what to expect."
+
+  - type: cta
+    title: "Try it for {trialDays} days"
+    intro: "Download it free. Use Pro for {trialDays} days. No card."

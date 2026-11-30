@@ -1,0 +1,14 @@
+---
+/** A labelled placeholder for a screenshot or clip that hasn't been supplied yet. Shown only while TODOs are on. */
+import { site } from '~/config/site';
+interface Props { label: string; width: number; height: number }
+const { label, width, height } = Astro.props;
+---
+{site.flags.showTodos && (
+  <div class="slot" style={`aspect-ratio: ${width} / ${height}`}>
+    <span class="todo">{label} ({width}×{height})</span>
+  </div>
+)}
+<style>
+  .slot { display: grid; place-items: center; padding: 1rem; background: var(--surface-2); border: 1px dashed var(--line-strong); border-radius: var(--radius); max-width: 100%; }
+</style>

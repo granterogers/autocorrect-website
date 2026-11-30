@@ -1,0 +1,321 @@
+---
+/** The home page for any locale. Copy: src/content/pages/<locale>/home.yaml. */
+import Base from '~/layouts/Base.astro';
+import ChatDemo from '~/components/ChatDemo.astro';
+import DemoDialog from '~/components/DemoDialog.astro';
+import DownloadCta from '~/components/DownloadCta.astro';
+import DownloadNote from '~/components/DownloadNote.astro';
+import Divider from '~/components/Divider.astro';
+import Screenshot from '~/components/Screenshot.astro';
+import TypoFix from '~/components/TypoFix.astro';
+import FeatureVideo from '~/components/FeatureVideo.astro';
+import PrivacyDiagram from '~/components/PrivacyDiagram.astro';
+import CompareTeaser from '~/components/CompareTeaser.astro';
+import Faq from '~/components/Faq.astro';
+import Icon from '~/components/Icon.astro';
+import Todo from '~/components/Todo.astro';
+import { site } from '~/config/site';
+import { useT, localisedPath, type Locale } from '~/i18n';
+import { fill } from '~/lib/fill';
+import { inline, plain } from '~/lib/inline';
+import { pageCopy, faqItems, testimonials, competitors, testedApps } from '~/lib/content';
+import { softwareApplication, faqPage } from '~/lib/jsonld';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useT(locale);
+const L = (p: string) => localisedPath(p, locale);
+const c = await pageCopy('home', locale);
+const faq = await faqItems('home', locale);
+const quotes = site.flags.testimonials ? await testimonials(locale) : [];
+const allCompetitors = await competitors();
+const teaserCompetitors = c.compare.competitors.map((id: string) => allCompetitors.find((x) => x.id === id)).filter(Boolean);
+const apps = await testedApps(site.flags.showTodos);
+const url = new URL(L('/'), Astro.site).href;
+const trust = [t('trust.windows'), t('trust.offline'), site.flags.signedApp && t('trust.signed'), site.flags.storeBadge && t('trust.store')].filter(Boolean);
+---
+<Base
+  locale={locale}
+  title={c.meta.title}
+  description={c.meta.description}
+  jsonLd={[softwareApplication(url, plain(c.meta.description)), faqPage(faq)]}
+>
+  <!-- 1. Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <h1>{fill(c.hero.headline)}</h1>
+        <p class="lede">{fill(c.hero.subhead)}</p>
+        <div class="hero-actions">
+          <div class="hero-ctas">
+            <DownloadCta locale={locale} from="hero" note={false} />
+            <DemoDialog locale={locale} transcript={c.hero.demo.transcript} note={c.hero.demo.recordingNote} />
+          </div>
+          <DownloadNote locale={locale} />
+        </div>
+        <ul class="trust">{trust.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <ChatDemo locale={locale} incoming={c.hero.demo.incoming} typed={c.hero.demo.typed} transcript={c.hero.demo.transcript} />
+    </div>
+  </section>
+
+  <!-- 2. Numbers -->
+  <section class="numbers" aria-labelledby="numbers-title">
+    <div class="container">
+      <h2 id="numbers-title" class="visually-hidden">{fill(c.numbers.title)}</h2>
+      <ul class="numbers-grid">
+        {c.numbers.items.map((n: { value: string; label: string }) => (
+          <li><strong>{fill(n.value)}</strong><span>{fill(n.label)}</span></li>
+        ))}
+      </ul>
+      <p class="numbers-note">{fill(c.numbers.note)} <a class="link-arrow" href={L('/how-we-measure')}>{t('numbers.how')}</a></p>
+    </div>
+  </section>
+
+  <!-- 3. Works everywhere -->
+  <section class="section" aria-labelledby="apps-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="apps-title">{fill(c.apps.title)}</h2>
+        <p>{fill(c.apps.intro)}</p>
+      </div>
+      <p class="eyebrow">{fill(c.apps.label)}</p>
+      <ul class="apps">
+        {apps.map((a) => (
+          <li class:list={[a.status === 'todo' && 'apps-todo']}>
+            <Icon name="window" />
+            <span>{a.name}{a.status === 'todo' && <span class="visually-hidden"> ({t('apps.more')})</span>}</span>
+          </li>
+        ))}
+      </ul>
+      {apps.some((a) => a.status === 'todo') && <p class="apps-todo-note"><Todo text="Dashed apps are not yet tested and are hidden on the live site. Mark them tested in src/content/apps/tested.yaml." /></p>}
+      <p class="small-note">{fill(c.apps.note)}</p>
+    </div>
+  </section>
+
+  <Divider text={c.divider1} />
+
+  <!-- 4. Features -->
+  <section class="section" aria-labelledby="features-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="features-title">{fill(c.features.title)}</h2>
+        <p>{fill(c.features.intro)}</p>
+      </div>
+      <div class="features">
+        {c.features.items.map((f: any) => (
+          <article class="feature" id={`feature-${f.id}`}>
+            <div class="feature-copy">
+              <span class:list={['plan-tag', f.plan === 'pro' && 'plan-tag--pro']}>{f.plan === 'pro' ? t('plan.proNote') : t('plan.basicNote')}</span>
+              <h3>{fill(f.title)}</h3>
+              <p>{fill(f.body)}</p>
+              <ul class="points">{f.points.map((p: string) => <li><Icon name="check" />{fill(p)}</li>)}</ul>
+            </div>
+            <div class="feature-media">
+              {f.video ? (
+                <FeatureVideo {...f.video} />
+              ) : f.screenshot ? (
+                <Screenshot name={f.screenshot} alt={fill(f.screenshotAlt)} width={620} />
+              ) : (
+                <div class="mini-demo">
+                  <p class="mini-label" aria-hidden="true">{t('demo.windowTitle')}</p>
+                  <p class="mini-line"><TypoFix text={f.demo} /></p>
+                </div>
+              )}
+              {f.media && <Todo text={`${f.media.label}: ${f.media.width}×${f.media.height} MP4/WebM, muted loop, captions.`} />}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Voice -->
+  <section class="section section--tint" aria-labelledby="voice-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="voice-title">{fill(c.voice.title)}</h2>
+        <p>{fill(c.voice.intro)}</p>
+      </div>
+      <ul class="cards">
+        {c.voice.items.map((v: { title: string; body: string }, i: number) => (
+          <li class="card">
+            <Icon name={['quote', 'globe', 'undo'][i] ?? 'check'} class="card-icon" />
+            <h3>{fill(v.title)}</h3>
+            <p set:html={inline(v.body, locale)} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Privacy -->
+  <section class="section" aria-labelledby="privacy-title">
+    <div class="container privacy">
+      <div class="section-head">
+        <h2 id="privacy-title">{fill(c.privacy.title)}</h2>
+        <p>{fill(c.privacy.intro)}</p>
+      </div>
+      <PrivacyDiagram {...c.privacy.diagram} />
+      <dl class="qa">
+        {c.privacy.qa.map((q: { q: string; a: string }) => (
+          <div><dt>{fill(q.q)}</dt><dd set:html={inline(q.a, locale)} /></div>
+        ))}
+      </dl>
+      <a class="link-arrow" href={L('/privacy')}>{fill(c.privacy.link)}</a>
+    </div>
+  </section>
+
+  <!-- 7. Non-native speakers -->
+  <section class="band" aria-labelledby="esl-title">
+    <div class="container band-inner">
+      <h2 id="esl-title">{fill(c.nonNative.title)}</h2>
+      <p>{fill(c.nonNative.body)}</p>
+      <a class="btn btn--secondary" href={L('/for-non-native-speakers')}>{fill(c.nonNative.link)}</a>
+    </div>
+  </section>
+
+  <!-- 8. Comparison teaser -->
+  <section class="section" aria-labelledby="compare-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="compare-title">{fill(c.compare.title)}</h2>
+        <p>{fill(c.compare.intro)}</p>
+      </div>
+      <CompareTeaser locale={locale} label={fill(c.compare.title)} rows={c.compare.rows} us={c.compare.us} competitors={teaserCompetitors as any} />
+      <p class="after"><a class="link-arrow" href={L('/compare/grammarly')}>{fill(c.compare.link)}</a></p>
+    </div>
+  </section>
+
+  <!-- 9. Testimonials (hidden while the file is empty) -->
+  {quotes.length > 0 && (
+    <section class="section section--tint" aria-labelledby="quotes-title">
+      <div class="container">
+        <div class="section-head"><h2 id="quotes-title">{fill(c.testimonials.title)}</h2></div>
+        <ul class="cards">
+          {quotes.map((q) => (
+            <li class="card">
+              <blockquote><p>{q.quote}</p></blockquote>
+              <p class="who">{q.name}{q.role && `, ${q.role}`}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <Divider text={c.divider2} />
+
+  <!-- 10. Pricing teaser -->
+  <section class="section" aria-labelledby="pricing-title">
+    <div class="container pricing">
+      <div>
+        <h2 id="pricing-title">{fill(c.pricing.title)}</h2>
+        <p class="price-line">{fill(c.pricing.text)}</p>
+        <p class="muted">{fill(c.pricing.sub)}</p>
+      </div>
+      <a class="btn btn--secondary" href={L('/pricing')}>{fill(c.pricing.link)}</a>
+    </div>
+  </section>
+
+  <!-- 11. FAQ -->
+  <section class="section section--tint" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head"><h2 id="faq-title">{fill(c.faq.title)}</h2></div>
+      <Faq items={faq} locale={locale} />
+    </div>
+  </section>
+
+  <!-- 12. Final call to action -->
+  <section class="section final" aria-labelledby="final-title">
+    <div class="container final-inner">
+      <h2 id="final-title">{fill(c.finalCta.title)}</h2>
+      <p>{fill(c.finalCta.text)}</p>
+      <DownloadCta locale={locale} from="final" note={false} />
+      <DownloadNote locale={locale} />
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* hero */
+  .hero { padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) clamp(2.5rem, 2rem + 2vw, 4rem); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr); gap: clamp(2rem, 1rem + 3.5vw, 4rem); align-items: center; }
+  .hero-copy { display: grid; gap: 1.4rem; min-width: 0; }
+  .lede { font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.3rem); color: var(--muted); max-width: 36rem; }
+  .hero-actions { display: grid; gap: 0.6rem; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+  .trust { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; color: var(--muted); font-size: var(--step--1); }
+  .trust li { display: inline-flex; align-items: center; gap: 1rem; }
+  .trust li + li::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--line-strong); }
+  @media (max-width: 900px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
+
+  /* numbers */
+  .numbers { border-block: 1px solid var(--line); background: var(--surface); padding-block: 2rem 1.5rem; }
+  .numbers-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+  .numbers-grid li { display: grid; gap: 0.25rem; align-content: start; }
+  .numbers-grid strong { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .numbers-grid span { color: var(--muted); font-size: 1rem; line-height: 1.45; }
+  .numbers-note { margin-top: 1.25rem; font-size: var(--step--1); color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+  @media (max-width: 760px) { .numbers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  /* apps */
+  .apps { list-style: none; margin: 0.75rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 0.75rem; }
+  .apps li { display: flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); font-weight: 600; }
+  .apps li :global(svg) { color: var(--muted); flex: none; }
+  .apps li.apps-todo { border-style: dashed; color: var(--muted); font-weight: 400; }
+  .apps-todo-note { margin-top: 0.75rem; }
+  .small-note { margin-top: 1rem; font-size: var(--step--1); color: var(--muted); }
+
+  /* features */
+  .features { display: grid; gap: clamp(3rem, 2rem + 4vw, 5.5rem); }
+  .feature { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 1rem + 3vw, 4rem); align-items: center; }
+  .feature:nth-child(even) .feature-copy { order: 2; }
+  .feature-copy { display: grid; gap: 0.9rem; justify-items: start; }
+  .feature-copy h3 { font-size: var(--step-2); }
+  .points { list-style: none; margin: 0.25rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
+  .points li { display: flex; gap: 0.6rem; align-items: flex-start; }
+  .points :global(svg) { color: var(--ok); width: 1.2em; height: 1.2em; flex: none; margin-top: 0.2em; }
+  .feature-media { display: grid; gap: 0.75rem; min-width: 0; }
+  .mini-demo { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); padding: 1.5rem; display: grid; gap: 0.75rem; min-height: 14rem; align-content: center; }
+  .mini-label { font-size: 0.85rem; color: var(--muted); }
+  .mini-line { font-size: clamp(1.15rem, 1rem + 0.8vw, 1.5rem); border: 1.5px solid var(--accent); border-radius: var(--radius); padding: 0.9rem 1rem; }
+  @media (max-width: 860px) {
+    .feature { grid-template-columns: minmax(0, 1fr); }
+    .feature:nth-child(even) .feature-copy { order: 0; }
+  }
+
+  /* cards */
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.25rem; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.5rem; display: grid; gap: 0.6rem; align-content: start; }
+  .card :global(.card-icon) { color: var(--accent); width: 28px; height: 28px; }
+  .card p { color: var(--muted); }
+  .card blockquote { margin: 0; font-size: 1.1rem; }
+  .who { font-weight: 700; color: var(--fg); }
+
+  /* privacy */
+  .privacy { display: grid; gap: 2rem; }
+  .privacy .section-head { margin-bottom: 0; }
+  .qa { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.25rem 2rem; }
+  .qa dt { font-weight: 700; margin-bottom: 0.35rem; }
+  .qa dd { margin: 0; color: var(--muted); }
+
+  /* band */
+  .band { background: var(--accent-soft); border-block: 1px solid var(--line); padding-block: clamp(3rem, 2rem + 3vw, 4.5rem); }
+  .band-inner { display: grid; gap: 1.1rem; justify-items: start; }
+  .band-inner h2 { max-width: 40rem; }
+  .band-inner p { font-size: var(--step-1); line-height: 1.55; max-width: 46rem; }
+
+  .after { margin-top: 1.25rem; }
+
+  /* pricing */
+  .pricing { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; }
+  .pricing > div { display: grid; gap: 0.6rem; }
+  .price-line { font-size: var(--step-2); font-weight: 700; line-height: 1.3; }
+  .muted { color: var(--muted); }
+
+  /* final */
+  .final-inner { display: grid; gap: 1rem; justify-items: center; text-align: center; }
+  .final-inner p { color: var(--muted); max-width: 38rem; }
+
+</style>

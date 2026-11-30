@@ -1,0 +1,5 @@
+meta:
+  title: "{product} changelog: what's new in each release"
+  description: "Release notes for {product}, newest first. Most improvements also arrive between releases, without a new version."
+headline: "Changelog"
+lede: "What's new in each release, newest first. {product} also gets regular improvements between releases, without you doing anything."

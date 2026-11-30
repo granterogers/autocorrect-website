@@ -1,0 +1,232 @@
+---
+/**
+ * Pricing. USD prices from config are rendered at build time; Paddle price previews replace them with the visitor's
+ * local currency (lib/paddle.ts). The Monthly/Yearly switch is CSS only (radio buttons + :has()).
+ */
+import Base from '~/layouts/Base.astro';
+import Icon from '~/components/Icon.astro';
+import Faq from '~/components/Faq.astro';
+import Todo from '~/components/Todo.astro';
+import { site } from '~/config/site';
+import { useT, localisedPath, type Locale } from '~/i18n';
+import { fill, usd, tokens } from '~/lib/fill';
+import { inline, plain } from '~/lib/inline';
+import { pageCopy, faqItems } from '~/lib/content';
+import { softwareApplication, faqPage } from '~/lib/jsonld';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useT(locale);
+const L = (p: string) => localisedPath(p, locale);
+const c = await pageCopy('pricing', locale);
+const faq = await faqItems('pricing', locale);
+const p = site.pricing;
+const env = site.paddle.environment;
+const founding = site.flags.foundingMember;
+const foundingDiscount = p.founding.paddleDiscountId[env];
+
+const price = (kind: string, text: string) => `<span data-price="${kind}">${text}</span>`;
+const slots = {
+  perMonth: price('annual-per-month', tokens.annualPerMonth as string),
+  saving: price('saving', tokens.annualSaving as string),
+};
+
+const paddleConfig = {
+  environment: env,
+  token: site.paddle.clientToken,
+  prices: { monthly: p.monthly.paddlePriceId[env], annual: p.annual.paddlePriceId[env] },
+  foundingDiscountId: foundingDiscount,
+  successUrl: new URL(L('/thanks'), Astro.site).href,
+  locale: 'en',
+  messages: { notReady: fill(c.messages.notReady), error: fill(c.messages.error) },
+};
+const placeholders = !paddleConfig.token || Object.values(paddleConfig.prices).some((id) => id.includes('TODO'));
+const url = new URL(L('/pricing'), Astro.site).href;
+---
+<Base locale={locale} title={c.meta.title} description={c.meta.description}
+  jsonLd={[softwareApplication(url, plain(c.meta.description)), faqPage(faq)]}>
+  <section class="section top">
+    <div class="container">
+      <div class="section-head center">
+        <h1>{fill(c.headline)}</h1>
+        <p>{fill(c.sub)}</p>
+      </div>
+
+      {founding && (
+        <aside class="founding" id="founding" aria-labelledby="founding-title">
+          <div class="founding-copy">
+            <h2 id="founding-title">{fill(c.founding.title)}</h2>
+            <p>{fill(c.founding.text)}</p>
+            {p.founding.seatsLeft !== null && <p class="seats">{fill(c.founding.seats, { seats: p.founding.seatsLeft })}</p>}
+          </div>
+          <div class="founding-action">
+            <p class="founding-price"><strong>{usd(p.founding.firstYearAmount)}</strong> <span>{t('pricing.perYear')}</span></p>
+            <button type="button" class="btn btn--primary" data-checkout="founding">{fill(c.founding.button)}</button>
+            {!foundingDiscount && <Todo text="Add the Founding Member discount ID (first billing period only, usage limit = places) in site.ts." />}
+          </div>
+        </aside>
+      )}
+
+      <div class="plans">
+        <fieldset class="toggle">
+          <legend class="visually-hidden">{t('pricing.billing')}</legend>
+          <input type="radio" name="billing" id="bill-monthly" value="monthly" class="visually-hidden" />
+          <label for="bill-monthly">{fill(c.toggle.monthly)}</label>
+          <input type="radio" name="billing" id="bill-annual" value="annual" class="visually-hidden" checked />
+          <label for="bill-annual">{fill(c.toggle.annual)} <span class="save" set:html={inline(c.toggle.save, locale, slots)} /></label>
+        </fieldset>
+
+        <div class="cards">
+          <article class="card card--basic" aria-labelledby="plan-basic">
+            <h2 id="plan-basic">{fill(c.plans.basic.name)}</h2>
+            <p class="amount"><strong>{t('pricing.free')}</strong> <span>{t('pricing.forever')}</span></p>
+            <p class="blurb">{fill(c.plans.basic.blurb)}</p>
+            <a class="btn btn--secondary" href={L('/download')} data-event="Download Clicked" data-event-from="pricing">{fill(c.plans.basic.button)}</a>
+            <ul>{c.plans.basic.features.map((f: string) => <li><Icon name="check" />{fill(f)}</li>)}</ul>
+          </article>
+
+          <article class="card card--monthly" aria-labelledby="plan-monthly">
+            <h2 id="plan-monthly">{fill(c.plans.monthly.name)}</h2>
+            <p class="amount"><strong data-price="monthly">{usd(p.monthly.amount)}</strong> <span>{t('pricing.perMonth')}</span></p>
+            <p class="blurb">{fill(c.plans.monthly.blurb)}</p>
+            <button type="button" class="btn btn--secondary buy" data-checkout="monthly">{fill(c.plans.monthly.button)}</button>
+            <ul>{c.plans.proFeatures.map((f: string) => <li><Icon name="check" />{fill(f)}</li>)}</ul>
+          </article>
+
+          <article class="card card--annual" aria-labelledby="plan-annual">
+            <p class="badge">{fill(c.plans.annual.badge)}</p>
+            <h2 id="plan-annual">{fill(c.plans.annual.name)}</h2>
+            <p class="amount"><strong data-price="annual">{usd(p.annual.amount)}</strong> <span>{t('pricing.perYear')}</span></p>
+            <p class="per-month" set:html={inline(c.plans.annual.perMonth, locale, slots)} />
+            <p class="blurb">{fill(c.plans.annual.blurb)}</p>
+            <button type="button" class="btn btn--primary buy" data-checkout="annual">{fill(c.plans.annual.button)}</button>
+            <ul>{c.plans.proFeatures.map((f: string) => <li><Icon name="check" />{fill(f)}</li>)}</ul>
+          </article>
+        </div>
+
+        <p id="checkout-status" class="status" role="status" aria-live="polite" hidden></p>
+        {placeholders && <p class="center-note"><Todo text={`Paddle ${env} token and price IDs are placeholders (.env and site.ts). Buttons show a message instead of opening checkout.`} /></p>}
+        <p class="fine">{fill(c.local)}</p>
+        <p class="fine" set:html={inline(c.help, locale)} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="table-title">
+    <div class="container">
+      <div class="section-head"><h2 id="table-title">{fill(c.table.title)}</h2></div>
+      <div class="table-wrap" role="region" aria-labelledby="table-title" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">{t('compare.feature')}</th><th scope="col">{fill(c.plans.basic.name)}</th><th scope="col">{t('plan.pro')}</th></tr></thead>
+          <tbody>
+            {c.table.rows.map((r: { label: string; basic: boolean | string; pro: boolean | string }) => (
+              <tr>
+                <th scope="row">{fill(r.label)}</th>
+                {[r.basic, r.pro].map((v) => (
+                  <td>{typeof v === 'string' ? fill(v)
+                    : v ? <Icon name="check" label={t('pricing.included')} class="yes" />
+                    : <Icon name="partly" label={t('pricing.notIncluded')} class="no" />}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="guarantee-title">
+    <div class="container guarantee">
+      <Icon name="undo" class="g-icon" />
+      <div class="stack">
+        <h2 id="guarantee-title">{fill(c.guarantee.title)}</h2>
+        <p>{fill(c.guarantee.text)}</p>
+        <p><a class="link-arrow" href={L('/legal/refunds')}>{fill(c.guarantee.link)}</a></p>
+        <p class="fine">{fill(c.reseller)}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head"><h2 id="faq-title">{fill(c.faq.title)}</h2></div>
+      <Faq items={faq} locale={locale} />
+    </div>
+  </section>
+
+  <script type="application/json" id="paddle-config" set:html={JSON.stringify(paddleConfig)} />
+  <script>
+    import '~/lib/paddle.ts';
+  </script>
+</Base>
+
+<style>
+  .top { padding-top: clamp(2.5rem, 2rem + 3vw, 4.5rem); }
+  .center { margin-inline: auto; text-align: center; justify-items: center; }
+
+  /* founding */
+  .founding { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.25rem 2rem; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 2.5rem; }
+  .founding-copy { display: grid; gap: 0.4rem; max-width: 42rem; }
+  .founding-copy h2 { font-size: var(--step-2); }
+  .seats { font-weight: 700; color: var(--accent); }
+  .founding-action { display: grid; gap: 0.6rem; justify-items: start; }
+  .founding-price strong { font-size: var(--step-3); }
+  .founding-price span { color: var(--muted); }
+
+  /* toggle */
+  .plans { display: grid; gap: 1.5rem; }
+  .toggle { justify-self: center; display: inline-flex; gap: 4px; padding: 4px; margin: 0; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); }
+  .toggle label { min-height: 44px; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 1.1rem; border-radius: 999px; cursor: pointer; font-weight: 700; }
+  .toggle input:checked + label { background: var(--fg); color: var(--bg); }
+  .toggle input:focus-visible + label { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .save { font-size: 0.8rem; font-weight: 700; padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+
+  /* cards */
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; align-items: stretch; }
+  .card { position: relative; display: flex; flex-direction: column; gap: 0.9rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.75rem 1.5rem; transition: border-color 0.15s, box-shadow 0.15s, opacity 0.15s; }
+  .card h2 { font-size: var(--step-1); }
+  .amount { display: flex; align-items: baseline; gap: 0.4rem; flex-wrap: wrap; }
+  .amount strong { font-size: var(--step-4); line-height: 1; font-variant-numeric: tabular-nums; }
+  .amount span, .per-month { color: var(--muted); }
+  .per-month { margin-top: -0.4rem; font-weight: 600; }
+  .blurb { min-height: 3.2em; }
+  .card .btn { width: 100%; }
+  .card ul { list-style: none; margin: 0.5rem 0 0; padding: 1rem 0 0; border-top: 1px solid var(--line); display: grid; gap: 0.55rem; font-size: 1rem; }
+  .card li { display: flex; gap: 0.55rem; align-items: flex-start; }
+  .card li :global(svg) { width: 1.15em; height: 1.15em; flex: none; margin-top: 0.2em; color: var(--ok); }
+  .badge { position: absolute; top: -0.85rem; left: 1.5rem; background: var(--accent); color: var(--on-accent); font-size: 0.85rem; font-weight: 700; padding: 0.2rem 0.75rem; border-radius: 999px; }
+
+  /* the selected Pro card is highlighted; the other steps back (and is hidden on phones) */
+  .plans:has(#bill-annual:checked) .card--annual,
+  .plans:has(#bill-monthly:checked) .card--monthly { border: 2px solid var(--accent); box-shadow: var(--shadow); }
+  .plans:has(#bill-annual:checked) .card--monthly .buy,
+  .plans:has(#bill-monthly:checked) .card--annual .buy { background: var(--surface); color: var(--fg); border-color: var(--line-strong); }
+  .plans:has(#bill-monthly:checked) .card--monthly .buy { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+  @media (max-width: 900px) {
+    .cards { grid-template-columns: minmax(0, 1fr); max-width: 30rem; margin-inline: auto; width: 100%; }
+    .card--annual { order: -1; }
+    .card--monthly { order: -1; }
+    .plans:has(#bill-annual:checked) .card--monthly,
+    .plans:has(#bill-monthly:checked) .card--annual { display: none; }
+    .blurb { min-height: 0; }
+  }
+
+  .status { justify-self: center; background: var(--surface); border: 1px solid var(--slip); border-radius: var(--radius); padding: 0.75rem 1rem; max-width: 40rem; text-align: center; }
+  .center-note, .fine { text-align: center; justify-self: center; max-width: 44rem; }
+  .fine { color: var(--muted); font-size: var(--step--1); }
+
+  /* table */
+  .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); max-width: 52rem; }
+  table { width: 100%; border-collapse: collapse; min-width: 30rem; }
+  th, td { padding: 0.85rem 1rem; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  thead th { color: var(--muted); font-size: 0.95rem; }
+  tbody th { font-weight: 600; }
+  td { width: 28%; }
+  td :global(.yes) { color: var(--ok); }
+  td :global(.no) { color: var(--muted); }
+
+  /* guarantee */
+  .guarantee { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.5rem; align-items: start; max-width: calc(48rem + 32px); }
+  .guarantee :global(.g-icon) { width: 48px; height: 48px; color: var(--accent); }
+</style>

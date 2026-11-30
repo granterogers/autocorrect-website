@@ -1,0 +1,15 @@
+---
+/** Section divider: a single slip that corrects itself as it scrolls into view. */
+import TypoFix from './TypoFix.astro';
+interface Props { text: string }
+---
+<div class="divider" role="presentation">
+  <span class="rule"></span>
+  <span class="word" aria-hidden="true"><TypoFix text={Astro.props.text} mode="scroll" /></span>
+  <span class="rule"></span>
+</div>
+<style>
+  .divider { display: flex; align-items: center; gap: 1.25rem; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); max-width: 40rem; margin: 0 auto; color: var(--muted); font-size: 1.05rem; }
+  .rule { flex: 1; height: 1px; background: var(--line); }
+  .word { white-space: nowrap; }
+</style>

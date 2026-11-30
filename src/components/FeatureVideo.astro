@@ -1,0 +1,23 @@
+---
+/**
+ * A short muted looping clip (e.g. the "Instant fixes" feature clip) with English captions and a visible text
+ * alternative underneath. It stops under prefers-reduced-motion (lib/site.ts), where the controls appear instead.
+ */
+import { asset } from '~/lib/asset';
+import { fill } from '~/lib/fill';
+interface Props { webm?: string; mp4: string; captions?: string; poster?: string; width: number; height: number; alt: string }
+const { webm, mp4, captions, poster, width, height, alt } = Astro.props;
+---
+<figure class="clip">
+  <video autoplay muted loop playsinline preload="metadata" width={width} height={height} poster={poster ? asset(poster) : undefined} data-reduced-motion-pause>
+    {webm && <source src={asset(webm)} type="video/webm" />}
+    <source src={asset(mp4)} type="video/mp4" />
+    {captions && <track kind="captions" src={asset(captions)} srclang="en" label="English" default />}
+  </video>
+  <figcaption>{fill(alt)}</figcaption>
+</figure>
+<style>
+  .clip { margin: 0; display: grid; gap: 0.6rem; min-width: 0; }
+  video { width: 100%; height: auto; aspect-ratio: auto; border-radius: 10px; border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--surface); }
+  figcaption { font-size: var(--step--1); color: var(--muted); }
+</style>

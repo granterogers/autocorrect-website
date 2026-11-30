@@ -1,0 +1,40 @@
+{
+  "name": "product-website",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "predev": "node -e \"require('fs').rmSync('node_modules/.astro',{recursive:true,force:true})\"",
+    "dev": "astro dev",
+    "prebuild": "node -e \"require('fs').rmSync('node_modules/.astro',{recursive:true,force:true})\"",
+    "build": "astro build && pagefind --site dist",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test:checkout": "node scripts/checkout-test.cjs",
+    "qa:pages": "node scripts/qa/pages.cjs",
+    "qa:links": "node scripts/qa/links.cjs",
+    "qa:lighthouse": "bash scripts/qa/lighthouse.sh",
+    "qa:todos": "node scripts/qa/todos.cjs",
+    "brand": "node brand/build.mjs"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "7.3.9",
+    "@astrojs/mdx": "8.1.6",
+    "@astrojs/rss": "4.0.19",
+    "@astrojs/sitemap": "3.7.6",
+    "@fontsource-variable/atkinson-hyperlegible-next": "5.3.0",
+    "astro": "7.4.12"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.0",
+    "@fontsource/atkinson-hyperlegible-next": "5.3.0",
+    "@resvg/resvg-js": "2.6.2",
+    "lighthouse": "13.6.0",
+    "linkinator": "8.1.0",
+    "pagefind": "1.6.0",
+    "satori": "0.63.2",
+    "typescript": "6.0.3",
+    "unist-util-visit": "5.2.0"
+  }
+}

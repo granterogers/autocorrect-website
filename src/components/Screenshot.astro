@@ -1,0 +1,34 @@
+---
+/** A real app screenshot in a clean frame, light or dark to match the visitor's theme. AVIF/WebP, fixed size. */
+import { getImage } from 'astro:assets';
+interface Props { name: string; alt: string; width?: number }
+const { name, alt, width = 640 } = Astro.props;
+const all = import.meta.glob<{ default: ImageMetadata }>('/src/assets/screens/*.png', { eager: true });
+const pick = (theme: string) => all[`/src/assets/screens/${name}-${theme}.png`]?.default;
+const light = pick('light'), dark = pick('dark');
+if (!light) throw new Error(`Missing screenshot: ${name}-light.png`);
+const h = Math.round((light.height / light.width) * width);
+// Width descriptors + sizes, so a phone picks the small file and a large high-density screen the large one.
+const variants = async (src: ImageMetadata, format: 'avif' | 'webp') => {
+  const widths = [...new Set([Math.min(width, src.width), Math.min(width * 2, src.width)])];
+  const imgs = await Promise.all(widths.map((w) => getImage({ src, width: w, format })));
+  return imgs.map((img, i) => `${img.src} ${widths[i]}w`).join(', ');
+};
+const sizes = `(max-width: 860px) calc(100vw - 32px), ${width}px`;
+const sets = {
+  lightAvif: await variants(light, 'avif'), lightWebp: await variants(light, 'webp'),
+  darkAvif: dark ? await variants(dark, 'avif') : '', darkWebp: dark ? await variants(dark, 'webp') : '',
+};
+const fallback = await getImage({ src: light, width, format: 'webp' });
+---
+<picture class="shot">
+  {dark && <source type="image/avif" media="(prefers-color-scheme: dark)" srcset={sets.darkAvif} sizes={sizes} />}
+  {dark && <source type="image/webp" media="(prefers-color-scheme: dark)" srcset={sets.darkWebp} sizes={sizes} />}
+  <source type="image/avif" srcset={sets.lightAvif} sizes={sizes} />
+  <source type="image/webp" srcset={sets.lightWebp} sizes={sizes} />
+  <img src={fallback.src} alt={alt} width={width} height={h} loading="lazy" decoding="async" />
+</picture>
+<style>
+  .shot { display: block; min-width: 0; }
+  .shot img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--surface); }
+</style>

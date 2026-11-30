@@ -1,0 +1,29 @@
+# Every network connection the app makes, shown on /privacy. TODO(Grant): fill in each `host` and check every line.
+# Typed text is never part of any of these.
+connections:
+  - purpose: "AI model download"
+    when: "Once, on first run (and again only if the model changes)."
+    sends: "A normal file download request. Nothing about you or your typing."
+    host: "TODO"
+  - purpose: "App updates"
+    when: "About once an hour, it checks whether a new version is out."
+    sends: "A request for the latest version number. Nothing about you or your typing."
+    host: "TODO"
+  - purpose: "Correction improvements"
+    when: "Regularly, in the background."
+    sends: "A request for the latest correction rules and word lists. Nothing about you or your typing."
+    host: "TODO"
+  - purpose: "Licence check"
+    when: "When you activate Pro, then from time to time."
+    sends: "Your licence key and an anonymous ID for this PC, so the licence can count your PCs."
+    host: "TODO"
+  - purpose: "Crash reports"
+    when: "Only if you turn them on in Settings."
+    sends: "Technical details about the crash. Never your typing."
+    host: "TODO"
+    optional: true
+  - purpose: "Usage statistics"
+    when: "Only if you turn them on in Settings."
+    sends: "Counts, such as how many fixes were made and undone. Never words or text."
+    host: "TODO"
+    optional: true

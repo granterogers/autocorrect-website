@@ -1,0 +1,24 @@
+---
+import { site } from '~/config/site';
+import { useT, localisedPath, type Locale } from '~/i18n';
+interface Props { locale: Locale }
+const t = useT(Astro.props.locale);
+const seats = site.pricing.founding.seatsLeft;
+---
+{site.flags.foundingMember && (
+  <aside class="founding" aria-label={t('founding.label')}>
+    <div class="container inner">
+      <span class="tag">{t('founding.label')}</span>
+      <span>{t('founding.text')}</span>
+      {seats !== null && <strong class="seats">{t('founding.seats', { seats })}</strong>}
+      <a href={localisedPath('/pricing#founding', Astro.props.locale)}>{t('founding.link')}</a>
+    </div>
+  </aside>
+)}
+<style>
+  .founding { background: var(--accent-soft); color: var(--fg); font-size: 0.95rem; border-bottom: 1px solid var(--line); }
+  .inner { display: flex; flex-wrap: wrap; gap: 0.35rem 0.9rem; align-items: center; justify-content: center; padding-block: 0.55rem; text-align: center; }
+  .tag { font-weight: 700; color: var(--accent); }
+  .founding a { font-weight: 700; }
+  @media (max-width: 600px) { .founding { font-size: 0.88rem; } .tag { display: none; } .inner { padding-block: 0.45rem; gap: 0.2rem 0.6rem; } }
+</style>

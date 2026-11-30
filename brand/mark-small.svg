@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Logo (small sizes)</title>
+  <defs>
+    <linearGradient id="bg" x1="0.12" y1="0.05" x2="0.88" y2="0.95">
+      <stop offset="0" stop-color="#7DB2FC"/>
+      <stop offset="0.45" stop-color="#2F7BF0"/>
+      <stop offset="1" stop-color="#1747B8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.22" cy="0.12" r="0.6">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="46" fill="url(#bg)"/>
+  <rect x="8" y="8" width="240" height="240" rx="46" fill="url(#glow)"/>
+  <rect x="9" y="9" width="238" height="238" rx="45" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2"/>
+
+
+  <!-- nib: drawn pointing down, then turned so the tip points to the bottom left -->
+  <g transform="translate(128 128) rotate(41) scale(1.32) translate(0 -14)">
+    <path d="M-34 -64 L34 -64 C44 -18 32 38 0 92 C-32 38 -44 -18 -34 -64 Z" fill="#FFFFFF"/>
+    <line x1="-25" y1="-50" x2="25" y2="-50" stroke="#2564DE" stroke-width="9" stroke-linecap="round"/>
+    <line x1="0" y1="-6" x2="0" y2="84" stroke="#2564DE" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="0" cy="-12" r="14" fill="#2564DE"/>
+  </g>
+</svg>
