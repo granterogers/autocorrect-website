@@ -45,7 +45,10 @@ Words never mention the name or a price directly. They use tokens such as `{prod
 
 ## Paddle: sandbox and live
 
-Set these environment variables (locally in `.env`, copied from `.env.example`; on Cloudflare under
+The site uses Paddle Billing with Paddle.js v2 overlay checkout. Paddle.js loads only on `/pricing`, when the page is
+idle or on the first click of a buy button.
+
+**Settings.** Environment variables (locally in `.env`, copied from `.env.example`; on Cloudflare under
 **Settings › Environment variables**):
 
 ```
@@ -54,9 +57,34 @@ PUBLIC_PADDLE_CLIENT_TOKEN_SANDBOX=test_...
 PUBLIC_PADDLE_CLIENT_TOKEN_LIVE=live_...
 ```
 
-Price IDs for both environments are in `site.ts` under `pricing.monthly.paddlePriceId` and
-`pricing.annual.paddlePriceId`. Switching to live is one variable: `PUBLIC_PADDLE_ENV=live`, then redeploy.
-(Checkout arrives in Phase 2.)
+Price IDs (`pri_...`) for both environments go in `src/config/site.ts` under `pricing.monthly.paddlePriceId` and
+`pricing.annual.paddlePriceId`; the Founding Member discount ID (`dsc_...`) under `pricing.founding.paddleDiscountId`.
+Switching to live is one variable, `PUBLIC_PADDLE_ENV=live`, then redeploy. While any ID is a placeholder, the buy
+buttons show a short message instead of opening checkout.
+
+**In Paddle (sandbox first, then live):**
+1. **Catalog › Products:** one product, Pro, with two prices: $4.99 monthly and $35.99 yearly. Add local prices per
+   currency if you want set amounts; otherwise Paddle converts.
+2. **Developer tools › Authentication:** create a client-side token.
+3. **Checkout › Checkout settings:** set the default payment link to `https://<your domain>/pricing` and approve the
+   domain (live needs Paddle's website review: pricing, terms, privacy and refund pages must be up).
+4. **Founding Member:** a discount of $11.99 off the yearly price ($35.99 → $24), for the first billing period only,
+   with a usage limit equal to the number of places. Copy its ID into `site.ts`.
+5. **Customer portal:** copy its URL into `paddle.customerPortalUrl` (the "Account" link).
+
+**What happens:** visitors see USD from `site.ts` first; Paddle price previews then swap in their local currency, and
+"Save 40%" is worked out from those local prices. A buy button opens the overlay; on success Paddle sends them to
+`/thanks`. Plausible gets "Checkout Opened" and "Checkout Completed".
+
+**Test it without Paddle:** `npm run test:checkout` builds a copy of the site with test IDs and drives the pricing page
+against a fake Paddle.js: local prices, the three checkouts, the discount, the events, `/thanks`, and Paddle being
+blocked. **Test it with Paddle:** set the sandbox token and IDs, run `npm run dev`, buy with Paddle's test card
+`4242 4242 4242 4242` (any future date, any CVC), and check you land on `/thanks`.
+
+## Release details on /download
+
+`src/config/release.json` holds the installer URL, version, date, SHA-256 and sizes. The app's release pipeline can
+overwrite this one file and trigger a deploy.
 
 ## Placeholders
 
@@ -95,3 +123,6 @@ Claims the site makes that depend on the app release it launches with. Each one 
 - [ ] "If an app corrects a word itself, it stays out of the way" (FAQ): tested with Word, Outlook and Notepad, not with Grammarly.
 - [ ] Competitor figures in `src/content/compare/` checked, `verified: true`, `checkedOn` set.
 - [ ] Measured numbers in `site.ts` still match the latest holdout run.
+- [ ] `/thanks` step 2 says "Settings › Licence" and "Activate": match the app's real licence screen.
+- [ ] `/download` SmartScreen steps: the publisher name shown by Windows matches `publisher.legalName`.
+- [ ] Licence key email: Paddle (or the licence system) really sends the key by email after purchase.

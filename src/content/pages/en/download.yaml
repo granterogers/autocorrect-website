@@ -1,0 +1,54 @@
+# Download page copy. Version, link, size and checksum come from src/config/release.json.
+meta:
+  title: "Download {product} for Windows 10 and 11"
+  description: "Download {product} free for Windows. Includes {trialDays} days of Pro with no card. No admin rights needed. See what happens after you install, and the system requirements."
+
+headline: "Download {product}"
+sub: "Free for Windows {windowsVersions}. Includes {trialDays} days of Pro, with no card and no sign-up."
+button: "Download for Windows"
+mobile: "On your phone? {product} is for Windows PCs. Email yourself the link and open it on your computer."
+
+winget:
+  title: "Or install with winget"
+  text: "Open Terminal or PowerShell and run:"
+
+next:
+  title: "What happens next"
+  steps:
+    - title: "Install it"
+      text: "Run the installer. You don't need admin rights."
+    - title: "It downloads the AI once"
+      text: "{product} checks your PC and downloads the AI model once ({modelSize}). Basic fixes work while it downloads."
+    - title: "Type anywhere"
+      text: "Type in any app as you normally do. When you see a faint suggestion, press **Tab** to finish the word."
+
+requirements:
+  title: "System requirements"
+  rows:
+    - label: "Windows"
+      value: "Windows {windowsVersions}, 64-bit"
+    - label: "Graphics card"
+      value: "Best with an {gpuVendor} graphics card: {gpuMinimum}, with {gpuMemoryGB} GB of graphics memory or more. Other PCs use CPU mode, which works but is slower."
+    - label: "Memory"
+      value: "The AI uses about {aiMemoryGB} GB of memory while it's loaded. It frees the memory when you stop typing for a while."
+    - label: "Disk space"
+      value: "About {diskGB} GB free. The AI model is a one-off download of {modelSize}."
+    - label: "Internet"
+      value: "Needed for the first download, then for updates and the licence check. Correcting works offline."
+
+smartscreen:
+  title: "If Windows shows a warning"
+  text: "New apps can show a blue “Windows protected your PC” message until enough people have installed them. It doesn't mean something is wrong. {product} is signed, so you can check who made it before you continue."
+  steps:
+    - "Click **More info**."
+    - "Check that the publisher is **{publisher}**."
+    - "Click **Run anyway**."
+  screenshot: { label: "Screenshot: the “Windows protected your PC” message with More info opened", width: 800, height: 600 }
+  link: "Antivirus and SmartScreen warnings"
+
+checksum:
+  title: "Check your download (optional)"
+  text: "To make sure the file wasn't changed on the way, compare its checksum with the one above. In PowerShell, run `Get-FileHash` followed by the file name."
+
+faq:
+  title: "Questions before you download"

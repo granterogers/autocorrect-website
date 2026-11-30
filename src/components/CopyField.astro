@@ -1,0 +1,16 @@
+---
+/** A value with a Copy button (winget command, checksum). The script is in lib/site.ts. */
+import { useT, type Locale } from '~/i18n';
+interface Props { id: string; value: string; label: string; locale: Locale; event?: string }
+const { id, value, label, locale, event } = Astro.props;
+const t = useT(locale);
+---
+<div class="copy">
+  <code id={id}>{value}</code>
+  <button type="button" class="btn btn--secondary btn--small" data-copy={id} data-copied={t('copy.done')}
+    aria-label={t('copy.label', { what: label })} data-event={event}>{t('copy.button')}</button>
+</div>
+<style>
+  .copy { display: flex; gap: 0.5rem; align-items: stretch; min-width: 0; }
+  code { flex: 1; min-width: 0; display: flex; align-items: center; padding: 0.55rem 0.8rem; font-size: 0.9rem; border-radius: var(--radius); background: var(--surface-2); overflow-x: auto; white-space: nowrap; }
+</style>

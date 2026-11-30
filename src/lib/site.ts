@@ -26,6 +26,24 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('close', (e) => (e.target as Element).querySelectorAll?.('video').forEach((v) => v.pause()), true);
 
+// <button data-copy="id"> copies the text of #id and briefly says "Copied".
+document.addEventListener('click', async (e) => {
+  const btn = (e.target as Element | null)?.closest<HTMLButtonElement>('[data-copy]');
+  if (!btn) return;
+  const src = document.getElementById(btn.dataset.copy!);
+  if (!src) return;
+  try {
+    await navigator.clipboard.writeText(src.textContent?.trim() ?? '');
+  } catch {
+    const range = document.createRange(); range.selectNodeContents(src);
+    const sel = getSelection(); sel?.removeAllRanges(); sel?.addRange(range);
+    return;
+  }
+  const before = btn.textContent;
+  btn.textContent = btn.dataset.copied ?? before;
+  setTimeout(() => (btn.textContent = before), 2000);
+});
+
 // Looping videos stop when the visitor prefers reduced motion.
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.querySelectorAll<HTMLVideoElement>('video[data-reduced-motion-pause]').forEach((v) => { v.autoplay = false; v.pause(); v.controls = true; });

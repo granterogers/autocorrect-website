@@ -38,6 +38,13 @@ export const tokens: Record<string, string | number> = {
   falseChangeOneIn: site.facts.falseChangeOneIn.value.toLocaleString('en-GB'),
   heldOutMessages: site.facts.heldOutMessages.value,
   year: new Date().getFullYear(),
+  version: site.download.version,
+  releaseDate: site.download.date,
+  sha256: site.download.sha256,
+  windowsVersions: site.requirements.windows.join(' or '),
+  gpuVendor: site.requirements.gpu.vendor,
+  gpuMinimum: site.requirements.gpu.minimum,
+  accountUrl: site.paddle.customerPortalUrl,
 };
 
 /** Replaces {token} with its value from `vars`, then from site tokens. Unknown tokens are left as they are. */

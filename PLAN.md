@@ -2,7 +2,7 @@
 
 The spec is `BRIEF.md`. This file is the plan for building it. `{{PRODUCT}}` means the product name from `src/config/site.ts`.
 
-Status: **Phase 1 done** (setup, config, layout, theme, home page). Next: Phase 2, pricing and Paddle checkout.
+Status: **Phase 2 done with placeholder Paddle IDs** (pricing, checkout, /download, /thanks). Next: Phase 3, the remaining pages.
 
 ---
 
@@ -225,6 +225,8 @@ On phones the main button becomes "Email me the download link" (a `mailto:` or t
 | 30 Nov 2026 | The site doesn't name where updates come from. It says the app gets regular updates without the user doing anything, and that no update reads or sends typing. |
 | 30 Nov 2026 | Real app screenshots (light and dark) from the app repo's `docs/images` are used until final ones arrive. |
 | 30 Nov 2026 | No INNERGY branding anywhere on this site. |
+| 30 Nov 2026 | Phase 2 built with placeholder Paddle IDs; checkout wiring tested against a fake Paddle.js (`npm run test:checkout`). |
+| 30 Nov 2026 | Pricing: three cards; the Monthly/Yearly switch highlights the chosen Pro card, and on phones shows only that one beside Basic. |
 | 30 Nov 2026 | Pinned: Astro 7.4.12, @astrojs/mdx 8.1.6, @astrojs/sitemap 3.7.6, TypeScript 6.0.3. |
 
 ### What the app's code says about requirements (checked 30 Nov 2026)

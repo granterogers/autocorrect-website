@@ -1,0 +1,20 @@
+# Shown after a successful checkout. Not indexed by search engines.
+meta:
+  title: "Thank you for buying {product} Pro"
+  description: "Your licence key is on its way by email. Activate Pro in three steps."
+
+headline: "Thank you. Your Pro licence is on its way."
+sub: "Your licence key will arrive by email in the next few minutes, from Paddle, who handle our payments."
+
+steps:
+  title: "Activate Pro in 3 steps"
+  items:
+    - title: "Find the email"
+      text: "Look for an email from Paddle with your receipt and licence key. If it isn't there after 10 minutes, check your spam folder."
+    - title: "Open {product}"
+      text: "Click the {product} icon in the system tray, then open **Settings › Licence**."
+    - title: "Paste your key"
+      text: "Paste the key and click **Activate**. Pro now works on this PC. You can use the same key on up to {maxPcs} PCs."
+
+notInstalled: "Haven't installed it yet? [Download {product}](/download). Your key will be ready when you are."
+help: "Need help? Email [{supportEmail}](mailto:{supportEmail}). You can see your receipts and manage your plan on your [account page]({accountUrl})."

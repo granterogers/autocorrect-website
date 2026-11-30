@@ -1,0 +1,43 @@
+---
+/** After a successful Paddle checkout (successUrl). Not indexed, not in the sitemap. */
+import Base from '~/layouts/Base.astro';
+import Todo from '~/components/Todo.astro';
+import { type Locale } from '~/i18n';
+import { fill } from '~/lib/fill';
+import { inline } from '~/lib/inline';
+import { pageCopy } from '~/lib/content';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const c = await pageCopy('thanks', locale);
+---
+<Base locale={locale} title={c.meta.title} description={c.meta.description} noindex>
+  <section class="section">
+    <div class="container wrap">
+      <div class="stack">
+        <h1>{fill(c.headline)}</h1>
+        <p class="lede">{fill(c.sub)}</p>
+      </div>
+      <ol class="steps" aria-labelledby="steps-title">
+        <li class="steps-title"><h2 id="steps-title">{fill(c.steps.title)}</h2></li>
+        {c.steps.items.map((s: { title: string; text: string }) => (
+          <li class="step"><h3>{fill(s.title)}</h3><p set:html={inline(s.text, locale)} /></li>
+        ))}
+      </ol>
+      <Todo text="Step 2 names “Settings › Licence” and an Activate button: match the app's real licence screen when it exists." />
+      <p set:html={inline(c.notInstalled, locale)} />
+      <p class="muted" set:html={inline(c.help, locale)} />
+    </div>
+  </section>
+</Base>
+<style>
+  .wrap { display: grid; gap: 2rem; max-width: calc(44rem + 32px); }
+  .lede { font-size: var(--step-1); color: var(--muted); }
+  .steps { list-style: none; margin: 0; padding: 1.75rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); display: grid; gap: 1.25rem; counter-reset: step; }
+  .steps-title h2 { font-size: var(--step-2); }
+  .step { counter-increment: step; display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); column-gap: 0.9rem; row-gap: 0.25rem; }
+  .step::before { content: counter(step); grid-row: span 2; width: 2.25rem; height: 2.25rem; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+  .step h3 { font-size: 1.1rem; align-self: center; }
+  .step p { color: var(--muted); }
+  .muted { color: var(--muted); }
+</style>
