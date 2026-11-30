@@ -70,7 +70,7 @@ The same list, file by file, comes from `npm run qa:todos`. Items marked ★ blo
   `site.ts` → `media.heroVideo`.
 - Feature clip: instant fixes in an email, 800×500.
 - SmartScreen screenshot: the "Windows protected your PC" message with More info opened, 800×600.
-- Final logo as SVG and PNG (512 and 1024 px) for `/press`; your photo for `/about` (optional, at least 600×600).
+- Your photo for `/about` (optional, at least 600×600). Logo files are done: run `npm run brand` again after renaming.
 
 ### Words only you can write
 - ★ Legal text for all six `/legal/*` pages (privacy, EULA, terms, refunds, cookies, third-party notices).

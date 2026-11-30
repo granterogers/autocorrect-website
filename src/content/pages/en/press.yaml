@@ -1,4 +1,4 @@
-# /press: press kit. Facts come from src/config/site.ts through tokens. TODO(Grant): final logo files and screenshots.
+# /press: press kit. Facts come from src/config/site.ts through tokens. Logo files are built by `npm run brand`.
 meta:
   title: "{product} press kit: logo, screenshots and facts"
   description: "Logo, screenshots, short and long descriptions and a fact sheet for {product}, the private AI autocorrect for Windows."
@@ -38,7 +38,13 @@ sections:
     intro: "You may use these to write about {product}. Please don't change the logo."
     tint: true
     items:
-      - { label: "Logo (PNG, 256×256)", href: "/press/logo-256.png", todo: "Add the final logo as SVG and PNG (512 and 1024 px)." }
+      - { label: "Logo mark (SVG)", href: "/press/logo-mark.svg", note: "Any size" }
+      - { label: "Logo mark (PNG, 1024 × 1024)", href: "/press/logo-mark-1024.png" }
+      - { label: "Logo mark (PNG, 512 × 512)", href: "/press/logo-mark-512.png" }
+      - { label: "Logo with name, for light backgrounds (SVG)", href: "/press/logo-wordmark-light.svg" }
+      - { label: "Logo with name, for light backgrounds (PNG, 1600 px wide)", href: "/press/logo-wordmark-light.png" }
+      - { label: "Logo with name, for dark backgrounds (SVG)", href: "/press/logo-wordmark-dark.svg" }
+      - { label: "Logo with name, for dark backgrounds (PNG, 1600 px wide)", href: "/press/logo-wordmark-dark.png" }
       - { label: "Screenshot: Clean-up settings (light)", href: "/press/screenshot-clean-up-light.png" }
       - { label: "Screenshot: Clean-up settings (dark)", href: "/press/screenshot-clean-up-dark.png" }
       - { label: "Screenshot: Prediction settings (light)", href: "/press/screenshot-prediction-light.png" }

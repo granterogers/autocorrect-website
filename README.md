@@ -33,6 +33,14 @@ Everything lives in **`src/config/site.ts`**:
 Words never mention the name or a price directly. They use tokens such as `{product}`, `{annualPrice}`,
 `{trialDays}` and `{maxPcs}` (full list in `src/lib/fill.ts`), so a change in `site.ts` reaches every page.
 
+## Logo
+
+The logo is drawn by hand as SVG in `brand/mark.svg`, with a simpler version for small sizes in
+`brand/mark-small.svg` (no sparkle, bolder nib; used up to 32 px). `npm run brand` builds everything else from them:
+the favicon, `src/assets/logo.png` (header, icons, social images), and the press-kit files in `public/press/`
+(SVG and PNG marks, the logo with the name for light and dark backgrounds, and a Windows `app.ico`).
+**Run `npm run brand` after renaming**, so the name in the logo files matches.
+
 ## Change the words
 
 - Page copy: `src/content/pages/en/<page>.yaml`. `**bold**` and `[links](/path)` work inside it.

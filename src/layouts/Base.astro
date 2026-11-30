@@ -50,6 +50,7 @@ const ogImage = new URL(localisedPath(`/og/${ogSlug}.png`, 'en'), Astro.site).hr
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#121418" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href={localisedPath('/favicon.svg', 'en')} />
     <link rel="icon" type="image/png" sizes="32x32" href={icon32.src} />
     <link rel="apple-touch-icon" href={icon180.src} />
     <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
