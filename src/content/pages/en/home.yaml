@@ -16,7 +16,7 @@ hero:
     incoming: "Can you send me the report before the call?"
     # [typed|fixed] is a slip that corrects itself. {typed|suggested} is a word that Tab finishes.
     typed: "[Thnaks|Thanks], I'll send it [ovre|over] before the {mee|ting}"
-    transcript: "Someone types a reply in a chat app. “Thnaks” changes to “Thanks” and “ovre” changes to “over” as each word ends. Then, after “mee”, a faint “ting” appears, and pressing Tab finishes the word “meeting”."
+    transcript: "Someone types a reply in a chat app. “ovre” changes to “over” as soon as the word ends. When they pause, the AI on the PC tidies the message: “Thnaks” becomes “Thanks”, “Ill” becomes “I'll”, “friday” becomes “Friday”, and the space before the full stop goes. Then, after “mee”, a faint “ting” appears, and pressing Tab finishes the word “meeting”."
 
 numbers:
   title: "Measured, not promised"

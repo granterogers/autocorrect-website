@@ -129,7 +129,8 @@ export const site = {
 
   // ---- Media (empty = placeholder slot) --------------------------------------------------------------------------
   media: {
-    heroVideo: { mp4: '', webm: '', captions: '', poster: '' }, // 1600×1000, 30 s, muted loop
+    // 1600×1000, 30 s, muted loop. Recorded from the real app and AI model (no stand-in), 30 Nov 2026.
+    heroVideo: { mp4: '/media/demo.mp4', webm: '/media/demo.webm', captions: '/media/demo.vtt', poster: '/media/demo-poster.png' },
   },
 } as const;
 
