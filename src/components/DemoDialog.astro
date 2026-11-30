@@ -3,9 +3,10 @@
 import Icon from './Icon.astro';
 import Todo from './Todo.astro';
 import { site } from '~/config/site';
+import { asset } from '~/lib/asset';
 import { useT, type Locale } from '~/i18n';
-interface Props { locale: Locale; transcript: string }
-const { locale, transcript } = Astro.props;
+interface Props { locale: Locale; transcript: string; note?: string }
+const { locale, transcript, note } = Astro.props;
 const t = useT(locale);
 const v = site.media.heroVideo;
 ---
@@ -18,16 +19,17 @@ const v = site.media.heroVideo;
     <button type="button" class="btn btn--secondary btn--small" data-close-dialog>{t('demo.close')}</button>
   </div>
   {v.mp4 ? (
-    <video controls playsinline preload="none" poster={v.poster || undefined} width="1600" height="1000">
-      {v.webm && <source src={v.webm} type="video/webm" />}
-      <source src={v.mp4} type="video/mp4" />
-      {v.captions && <track kind="captions" src={v.captions} srclang="en" label="English" default />}
+    <video controls playsinline preload="none" poster={v.poster ? asset(v.poster) : undefined} width="1600" height="1000">
+      {v.webm && <source src={asset(v.webm)} type="video/webm" />}
+      <source src={asset(v.mp4)} type="video/mp4" />
+      {v.captions && <track kind="captions" src={asset(v.captions)} srclang="en" label="English" default />}
     </video>
   ) : (
     <div class="slot"><Todo text="Demo video goes here: 1600×1000, 30 s, MP4 + WebM, with English captions." /></div>
   )}
   <h3>{t('demo.transcriptLabel')}</h3>
   <p>{transcript}</p>
+  {note && v.mp4 && <p class="note">{note}</p>}
 </dialog>
 <style>
   .demo { width: min(56rem, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 1.25rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); color: var(--fg); box-shadow: var(--shadow); }
@@ -39,4 +41,5 @@ const v = site.media.heroVideo;
   video { width: 100%; height: auto; border-radius: var(--radius); }
   h3 { font-size: 1rem; }
   p { color: var(--muted); }
+  .note { font-size: var(--step--1); }
 </style>

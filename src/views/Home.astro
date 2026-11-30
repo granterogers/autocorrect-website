@@ -8,6 +8,7 @@ import DownloadNote from '~/components/DownloadNote.astro';
 import Divider from '~/components/Divider.astro';
 import Screenshot from '~/components/Screenshot.astro';
 import TypoFix from '~/components/TypoFix.astro';
+import FeatureVideo from '~/components/FeatureVideo.astro';
 import PrivacyDiagram from '~/components/PrivacyDiagram.astro';
 import CompareTeaser from '~/components/CompareTeaser.astro';
 import Faq from '~/components/Faq.astro';
@@ -48,7 +49,7 @@ const trust = [t('trust.windows'), t('trust.offline'), site.flags.signedApp && t
         <div class="hero-actions">
           <div class="hero-ctas">
             <DownloadCta locale={locale} from="hero" note={false} />
-            <DemoDialog locale={locale} transcript={c.hero.demo.transcript} />
+            <DemoDialog locale={locale} transcript={c.hero.demo.transcript} note={c.hero.demo.recordingNote} />
           </div>
           <DownloadNote locale={locale} />
         </div>
@@ -111,7 +112,9 @@ const trust = [t('trust.windows'), t('trust.offline'), site.flags.signedApp && t
               <ul class="points">{f.points.map((p: string) => <li><Icon name="check" />{fill(p)}</li>)}</ul>
             </div>
             <div class="feature-media">
-              {f.screenshot ? (
+              {f.video ? (
+                <FeatureVideo {...f.video} />
+              ) : f.screenshot ? (
                 <Screenshot name={f.screenshot} alt={fill(f.screenshotAlt)} width={620} />
               ) : (
                 <div class="mini-demo">

@@ -15,8 +15,11 @@ hero:
   demo:
     incoming: "Can you send me the report before the call?"
     # [typed|fixed] is a slip that corrects itself. {typed|suggested} is a word that Tab finishes.
-    typed: "[Thnaks|Thanks], I'll send it [ovre|over] before the {mee|ting}"
+    # Only slips the instant layer really fixes as the word ends (see the recording): "Thnaks" is fixed by the AI.
+    typed: "Thanks, I'll send it [ovre|over] before the {mee|ting}"
     transcript: "Someone types a reply in a chat app. “ovre” changes to “over” as soon as the word ends. When they pause, the AI on the PC tidies the message: “Thnaks” becomes “Thanks”, “Ill” becomes “I'll”, “friday” becomes “Friday”, and the space before the full stop goes. Then, after “mee”, a faint “ting” appears, and pressing Tab finishes the word “meeting”."
+    # Facts about the recording (30 Nov 2026). Shown under the transcript in the demo dialog.
+    recordingNote: "Recorded on 30 November 2026 from the real app (version 1.54.0) and its real AI model, on a laptop with an NVIDIA RTX PRO 2000 graphics card. The typing is real keystrokes at a natural pace. Nothing is sped up or cut."
 
 numbers:
   title: "Measured, not promised"
@@ -34,7 +37,7 @@ apps:
   note: "App names show where {product} was tested. {product} isn't connected to these companies."
 
 divider1: "[recieve|receive]"
-divider2: "[definately|definitely]"
+divider2: "[ovre|over]"
 
 features:
   title: "Three ways it helps"
@@ -48,8 +51,13 @@ features:
         - "Common spelling slips and swapped letters"
         - "Spacing, capitals and “i” on its own"
         - "Your own words are never changed once you add them"
-      demo: "I'll [chekc|check] it and get back to you [tommorow|tomorrow]."
-      media: { label: "Clip: instant fixes while typing an email", width: 800, height: 500 }
+      video:
+        webm: /media/clip-instant.webm
+        mp4: /media/clip-instant.mp4
+        captions: /media/clip-instant.vtt
+        width: 800
+        height: 500
+        alt: "In an email in Microsoft Word, “recieve” changes to “receive” and “teh” changes to “the” as each word ends. After a short pause, the AI fixes “tomorow” to “tomorrow”."
     - id: cleanup
       plan: pro
       title: "Sentence clean-up when you pause"

@@ -49,4 +49,5 @@ sections:
       - { label: "Screenshot: Clean-up settings (dark)", href: "/press/screenshot-clean-up-dark.png" }
       - { label: "Screenshot: Prediction settings (light)", href: "/press/screenshot-prediction-light.png" }
       - { label: "Screenshot: Home (light)", href: "/press/screenshot-home-light.png" }
-      - { label: "Demo video", todo: "Add the 30-second demo video (MP4) when it's ready." }
+      - { label: "Demo video (MP4, 1600×1000, 30 seconds, no sound)", href: "/media/demo.mp4", note: "Recorded from the real app. English captions: demo.vtt" }
+      - { label: "Demo video captions (WebVTT)", href: "/media/demo.vtt" }

@@ -18,8 +18,13 @@ sections:
       - "Common spelling slips, doubled and swapped letters"
       - "Spacing and capitals tidied as you type"
       - "Works in Basic, which is free forever"
-    demo: "Please [recieve|receive] the [attachement|attachment] [teh|the] same way."
-    media: { label: "Clip: instant fixes in an email", width: 800, height: 500 }
+    video:
+      webm: /media/clip-instant.webm
+      mp4: /media/clip-instant.mp4
+      captions: /media/clip-instant.vtt
+      width: 800
+      height: 500
+      alt: "In an email in Microsoft Word, “recieve” changes to “receive” and “teh” changes to “the” as each word ends. After a short pause, the AI fixes “tomorow” to “tomorrow”."
 
   - type: text
     id: cleanup

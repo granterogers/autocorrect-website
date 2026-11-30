@@ -66,10 +66,11 @@ The same list, file by file, comes from `npm run qa:todos`. Items marked ★ blo
 - `flags.signedApp` stays on only once the installer is signed.
 
 ### Media
-- Hero demo video: 1600×1000, 30 s, MP4 + WebM, muted loop, English captions (`.vtt`) and a poster image →
-  `site.ts` → `media.heroVideo`.
-- Feature clip: instant fixes in an email, 800×500.
-- SmartScreen screenshot: the "Windows protected your PC" message with More info opened, 800×600.
+- Done: hero demo video (`public/media/demo.*`, with captions, poster and transcript) and the "Instant fixes" clip
+  (`public/media/clip-instant.*`, with captions and a text alternative), both recorded from the real app on
+  30 November 2026.
+- SmartScreen screenshots (800×600, the message as it first appears and after "More info"): waiting for the signed
+  installer. The `/download` slot stays a placeholder until then.
 - Your photo for `/about` (optional, at least 600×600). Logo files are done: run `npm run brand` again after renaming.
 
 ### Words only you can write

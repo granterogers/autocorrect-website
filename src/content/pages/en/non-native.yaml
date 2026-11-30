@@ -13,7 +13,7 @@ sections:
       - "{product} is for people who write English at work, but English is not their first language."
       - "Maybe you write emails to clients. Maybe you chat with your team in Teams or Slack. You know what you want to say. But typing fast in English, small mistakes get in."
       - "{product} fixes those mistakes as you type. People read your ideas, not your typos."
-    demo: "[Thnaks|Thanks] for your email. [Ill|I'll] send the [reprot|report] on [monday|Monday]."
+    demo: "Thanks for your email. I'll send [teh|the] report [ovre|over] the weekend."
 
   - type: examples
     title: "What it fixes"

@@ -35,7 +35,7 @@ export const en = {
   'demo.title': '30-second demo',
   'demo.close': 'Close',
   'demo.transcriptLabel': 'What happens in the demo',
-  'demo.windowTitle': 'Chat: Project team',
+  'demo.windowTitle': 'Project chat',
   'demo.fixed': 'fixed',
   'demo.tab': 'Tab',
 

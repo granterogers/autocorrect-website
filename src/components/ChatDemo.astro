@@ -1,11 +1,12 @@
 ---
 /**
- * The hero visual until the demo video arrives: a plain chat window (no real app's branding) where a reply corrects
- * itself and Tab finishes a word. When site.media.heroVideo is set, the video plays inside the same frame instead.
+ * The hero visual: the recorded demo (site.media.heroVideo) in a plain window frame, with captions and a transcript.
+ * Without a video it falls back to an animated chat reply that corrects itself and Tab finishes a word.
  */
 import TypoFix from './TypoFix.astro';
 import Todo from './Todo.astro';
 import { site } from '~/config/site';
+import { asset } from '~/lib/asset';
 import { useT, type Locale } from '~/i18n';
 interface Props { locale: Locale; incoming: string; typed: string; transcript: string }
 const { locale, incoming, typed, transcript } = Astro.props;
@@ -19,10 +20,10 @@ const v = site.media.heroVideo;
       <span class="controls"><i>─</i><i>▢</i><i>✕</i></span>
     </div>
     {v.mp4 ? (
-      <video class="video" autoplay muted loop playsinline poster={v.poster || undefined} width="1600" height="1000" data-reduced-motion-pause>
-        {v.webm && <source src={v.webm} type="video/webm" />}
-        <source src={v.mp4} type="video/mp4" />
-        {v.captions && <track kind="captions" src={v.captions} srclang="en" label="English" default />}
+      <video class="video" autoplay muted loop playsinline poster={v.poster ? asset(v.poster) : undefined} width="1600" height="1000" data-reduced-motion-pause>
+        {v.webm && <source src={asset(v.webm)} type="video/webm" />}
+        <source src={asset(v.mp4)} type="video/mp4" />
+        {v.captions && <track kind="captions" src={asset(v.captions)} srclang="en" label="English" default />}
       </video>
     ) : (
       <div class="body">

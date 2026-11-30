@@ -13,6 +13,7 @@ import MediaSlot from '~/components/MediaSlot.astro';
 import Todo from '~/components/Todo.astro';
 import Faq from '~/components/Faq.astro';
 import TypoFix from '~/components/TypoFix.astro';
+import FeatureVideo from '~/components/FeatureVideo.astro';
 import PrivacyDiagram from '~/components/PrivacyDiagram.astro';
 import DownloadCta from '~/components/DownloadCta.astro';
 import DownloadNote from '~/components/DownloadNote.astro';
@@ -52,17 +53,18 @@ for (const s of (c.sections ?? []).filter((s: any) => s.type === 'faq')) faqByTa
         )}
 
         {s.type === 'text' && (
-          <div class:list={['split', (s.screenshot || s.media || s.demo) && 'split--media', s.flip && 'split--flip']}>
+          <div class:list={['split', (s.screenshot || s.media || s.demo || s.video) && 'split--media', s.flip && 'split--flip']}>
             <div class="stack copy">
               {s.plan && <span class:list={['plan-tag', s.plan === 'pro' && 'plan-tag--pro']}>{s.plan === 'pro' ? t('plan.proNote') : t('plan.basicNote')}</span>}
               {paras(s.body).map((p) => <p set:html={md(p)} />)}
               {s.bullets && <ul class="ticks">{s.bullets.map((b: string) => <li><Icon name="check" /><span set:html={md(b)} /></li>)}</ul>}
               {s.link && <p><a class="link-arrow" href={L(s.link.href)}>{fill(s.link.label)}</a></p>}
             </div>
-            {(s.screenshot || s.media || s.demo) && (
+            {(s.screenshot || s.media || s.demo || s.video) && (
               <div class="media">
-                {s.screenshot && <Screenshot name={s.screenshot} alt={fill(s.screenshotAlt ?? '')} width={600} />}
-                {!s.screenshot && s.demo && <div class="demo-box"><TypoFix text={s.demo} /></div>}
+                {s.video && <FeatureVideo {...s.video} />}
+                {!s.video && s.screenshot && <Screenshot name={s.screenshot} alt={fill(s.screenshotAlt ?? '')} width={600} />}
+                {!s.video && !s.screenshot && s.demo && <div class="demo-box"><TypoFix text={s.demo} /></div>}
                 {s.media && <MediaSlot label={fill(s.media.label)} width={s.media.width} height={s.media.height} />}
               </div>
             )}
