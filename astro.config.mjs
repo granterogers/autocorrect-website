@@ -14,7 +14,8 @@ export default defineConfig({
   site: SITE_URL,
   base: BASE_PATH,
   trailingSlash: 'ignore',
-  build: { format: 'directory' },
+  // CSS is small, so it's inlined: no render-blocking stylesheet requests.
+  build: { format: 'directory', inlineStylesheets: 'always' },
   i18n: {
     locales: ['en'],
     defaultLocale: 'en',

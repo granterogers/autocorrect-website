@@ -1,6 +1,6 @@
 # /privacy: how local AI works, in plain English. Not the legal privacy policy (that is /legal/privacy).
 meta:
-  title: "How {product} keeps your typing private: a local AI grammar checker"
+  title: "How {product} keeps your typing private with local AI"
   description: "{product} is a private, offline grammar checker for Windows. The AI runs on your PC, nothing you type is stored or sent, and you can check this yourself."
 headline: "How local AI works"
 lede: "{product} corrects your typing with an AI that runs on your own PC. Your typing never leaves it. This page explains how, in plain English, and how you can check it yourself."

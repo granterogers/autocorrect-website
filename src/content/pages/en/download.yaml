@@ -1,7 +1,7 @@
 # Download page copy. Version, link, size and checksum come from src/config/release.json.
 meta:
   title: "Download {product} for Windows 10 and 11"
-  description: "Download {product} free for Windows. Includes {trialDays} days of Pro with no card. No admin rights needed. See what happens after you install, and the system requirements."
+  description: "Download {product} free for Windows: {trialDays} days of Pro, no card, no admin rights. What happens after you install, and the system requirements."
 
 headline: "Download {product}"
 sub: "Free for Windows {windowsVersions}. Includes {trialDays} days of Pro, with no card and no sign-up."

@@ -1,6 +1,6 @@
 # /about. TODO(Grant): replace the bracketed parts with your own story. Keep it short and personal.
 meta:
-  title: "About {product}: made by {maker}, an independent developer"
+  title: "About {product}: made by {maker}, independent developer"
   description: "{product} is made by {maker}, an independent developer in the UK. Why it exists, how it's built, and how to get in touch."
 headline: "Made by one person, on purpose"
 lede: "{product} is built and supported by {maker}, an independent developer in the UK. There is no big company and no investors behind it."

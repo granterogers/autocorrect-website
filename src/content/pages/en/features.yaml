@@ -1,6 +1,6 @@
 # /features. Section types are listed at the top of src/views/ContentPage.astro.
 meta:
-  title: "{product} features: system-wide spell check and autocorrect for Windows"
+  title: "{product} features: system-wide autocorrect for Windows"
   description: "Instant spelling fixes, AI sentence clean-up on your PC, Tab to finish words, per-app control, a personal dictionary and one-key undo. In every Windows app."
 headline: "Everything {product} does"
 lede: "System-wide spell check and autocorrect for Windows, with a small AI that runs on your PC. Here is each part in detail."

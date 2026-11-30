@@ -1,6 +1,6 @@
 ---
-title: "Cookies"
-description: "Which cookies and similar storage this website uses, and why."
+title: "Cookies on this website"
+description: "Which cookies and similar storage this website uses, and why. Our analytics are cookieless, and there are no ad trackers."
 order: 5
 ---
 

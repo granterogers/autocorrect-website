@@ -1,6 +1,6 @@
 ---
 title: "Terms of sale"
-description: "The terms that apply when you buy {product} Pro."
+description: "The terms that apply when you buy {product} Pro through Paddle, our reseller: payment, renewal and cancelling."
 order: 3
 ---
 
