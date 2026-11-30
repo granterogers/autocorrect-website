@@ -42,17 +42,18 @@ const hasTab = parts.some((p) => p.kind === 'tab');
   .tf-ghost-g { color: var(--muted); max-width: 0; }
   .tf-key { margin-left: 0.6rem; font-size: 0.75em; vertical-align: 0.1em; }
 
-  /* loop: slip 1 at 12%, slip 2 at 26%, slip 3 at 40%, ghost shows at 46%, Tab at 62%; hold, then reset. 10 s. */
+  /* Every change is an instant swap (steps), so no frame ever shows half-faded, low-contrast text.
+     loop: slip 1 at 12%, slip 2 at 26%, slip 3 at 40%, ghost shows at 46%, Tab at 62%; hold, then reset. 10 s. */
   @media (prefers-reduced-motion: no-preference) {
-    .typofix--loop .tf-fix--0 .tf-bad { animation: tf-out-0 10s infinite; }
-    .typofix--loop .tf-fix--0 .tf-good { animation: tf-in-0 10s infinite; }
-    .typofix--loop .tf-fix--1 .tf-bad { animation: tf-out-1 10s infinite; }
-    .typofix--loop .tf-fix--1 .tf-good { animation: tf-in-1 10s infinite; }
-    .typofix--loop .tf-fix--2 .tf-bad { animation: tf-out-2 10s infinite; }
-    .typofix--loop .tf-fix--2 .tf-good { animation: tf-in-2 10s infinite; }
-    .typofix--loop .tf-ghost-g { animation: tf-ghost-g 10s infinite; }
-    .typofix--loop .tf-ghost-t { animation: tf-ghost-t 10s infinite; }
-    .typofix--loop .tf-key { animation: tf-key 10s infinite; }
+    .typofix--loop .tf-fix--0 .tf-bad { animation: tf-out-0 10s steps(1, end) infinite; }
+    .typofix--loop .tf-fix--0 .tf-good { animation: tf-in-0 10s steps(1, end) infinite; }
+    .typofix--loop .tf-fix--1 .tf-bad { animation: tf-out-1 10s steps(1, end) infinite; }
+    .typofix--loop .tf-fix--1 .tf-good { animation: tf-in-1 10s steps(1, end) infinite; }
+    .typofix--loop .tf-fix--2 .tf-bad { animation: tf-out-2 10s steps(1, end) infinite; }
+    .typofix--loop .tf-fix--2 .tf-good { animation: tf-in-2 10s steps(1, end) infinite; }
+    .typofix--loop .tf-ghost-g { animation: tf-ghost-g 10s steps(1, end) infinite; }
+    .typofix--loop .tf-ghost-t { animation: tf-ghost-t 10s steps(1, end) infinite; }
+    .typofix--loop .tf-key { animation: tf-key 10s steps(1, end) infinite; }
   }
   @keyframes tf-out-0 { 0%, 11% { max-width: 12ch; opacity: 1; } 12%, 97% { max-width: 0; opacity: 0; } 98%, 100% { max-width: 12ch; opacity: 1; } }
   @keyframes tf-in-0 { 0%, 11% { max-width: 0; opacity: 0; } 12%, 97% { max-width: 12ch; opacity: 1; } 98%, 100% { max-width: 0; opacity: 0; } }
@@ -60,7 +61,7 @@ const hasTab = parts.some((p) => p.kind === 'tab');
   @keyframes tf-in-1 { 0%, 25% { max-width: 0; opacity: 0; } 26%, 97% { max-width: 12ch; opacity: 1; } 98%, 100% { max-width: 0; opacity: 0; } }
   @keyframes tf-out-2 { 0%, 39% { max-width: 12ch; opacity: 1; } 40%, 97% { max-width: 0; opacity: 0; } 98%, 100% { max-width: 12ch; opacity: 1; } }
   @keyframes tf-in-2 { 0%, 39% { max-width: 0; opacity: 0; } 40%, 97% { max-width: 12ch; opacity: 1; } 98%, 100% { max-width: 0; opacity: 0; } }
-  @keyframes tf-ghost-g { 0%, 45% { max-width: 0; opacity: 0; } 47%, 61% { max-width: 12ch; opacity: 0.8; } 62%, 100% { max-width: 0; opacity: 0; } }
+  @keyframes tf-ghost-g { 0%, 45% { max-width: 0; opacity: 0; } 47%, 61% { max-width: 12ch; opacity: 1; } 62%, 100% { max-width: 0; opacity: 0; } }
   @keyframes tf-ghost-t { 0%, 61% { max-width: 0; } 62%, 97% { max-width: 12ch; } 98%, 100% { max-width: 0; } }
   @keyframes tf-key {
     0%, 58% { transform: none; border-bottom-width: 2px; background: var(--surface); color: var(--fg); }
@@ -69,13 +70,13 @@ const hasTab = parts.some((p) => p.kind === 'tab');
   }
 
   /* Static state (scroll mode without browser support, and reduced motion): slip struck through beside its fix. */
-  .typofix--scroll .tf-bad { text-decoration: line-through; text-decoration-color: var(--slip); opacity: 0.55; margin-right: 0.35em; }
+  .typofix--scroll .tf-bad { text-decoration: line-through; text-decoration-color: var(--slip); color: var(--muted); margin-right: 0.35em; }
   .typofix--scroll .tf-good { max-width: none; }
   /* scroll: corrects itself as it comes into view, where scroll-driven animation is supported. */
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-      .typofix--scroll .tf-bad { margin-right: 0; opacity: 1; text-decoration: underline wavy var(--slip); animation: tf-scroll-out linear both; animation-timeline: view(); animation-range: entry 80% cover 45%; }
-      .typofix--scroll .tf-good { animation: tf-scroll-in linear both; animation-timeline: view(); animation-range: entry 80% cover 45%; }
+      .typofix--scroll .tf-bad { margin-right: 0; color: inherit; text-decoration: underline wavy var(--slip); animation: tf-scroll-out steps(1, end) both; animation-timeline: view(); animation-range: entry 80% cover 45%; }
+      .typofix--scroll .tf-good { animation: tf-scroll-in steps(1, end) both; animation-timeline: view(); animation-range: entry 80% cover 45%; }
     }
   }
   @keyframes tf-scroll-out { 0%, 60% { max-width: 12ch; opacity: 1; } 75%, 100% { max-width: 0; opacity: 0; } }
@@ -83,7 +84,7 @@ const hasTab = parts.some((p) => p.kind === 'tab');
 
   @media (prefers-reduced-motion: reduce) {
     .tf-bad, .tf-good, .tf-ghost-g, .tf-ghost-t, .tf-key { animation: none !important; }
-    .tf-bad { text-decoration: line-through; text-decoration-color: var(--slip); opacity: 0.55; margin-right: 0.35em; }
+    .tf-bad { text-decoration: line-through; text-decoration-color: var(--slip); color: var(--muted); margin-right: 0.35em; }
     .tf-good, .tf-ghost-t { max-width: none; opacity: 1; }
     .tf-ghost-g { max-width: 0; }
   }

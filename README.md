@@ -151,7 +151,13 @@ YAML files in `src/content/pages/en/`. Each lists `sections` with a `type`; the 
 - Every page gets a 1200×630 social image, made at build time (`src/pages/og/[...slug].png.ts`).
 - Feeds: `/blog/rss.xml` and `/changelog/rss.xml`. Sitemap: `/sitemap-index.xml`.
 
+## Quality checks
+
+See `QA.md` for the latest results and the commands (`npm run qa:pages`, `qa:links`, `qa:lighthouse`, `qa:todos`).
+
 ## Check before launch
+
+The full, grouped list of inputs needed is at the end of `QA.md`.
 
 Claims the site makes that depend on the app release it launches with. Each one must be true on launch day:
 
